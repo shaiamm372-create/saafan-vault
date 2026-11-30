@@ -1,9 +1,11 @@
 "use client";
 
 import { AGENTIC_VISIBLE } from "@/lib/agentic/catalog";
+import { GUIDED_LABS } from "@/lib/guided-labs";
+import { isChallengeOpen } from "@/lib/access";
 import { CHALLENGES, getWeeklyChallenge } from "@/lib/challenges";
 import ChallengeCard from "@/components/ChallengeCard";
-import { Shield, Info, CalendarDays, Zap, RotateCcw, Share2, Copy, Check, Search, X, Network, ArrowUpRight, ArrowLeft } from "lucide-react";
+import { Shield, Info, CalendarDays, Zap, RotateCcw, Share2, Copy, Check, Search, X, Network, ArrowUpRight, ArrowLeft, FlaskConical } from "lucide-react";
 import Link from "next/link";
 import { DIFFICULTY_CONFIG } from "@/lib/challenges";
 import { cn } from "@/lib/utils";
@@ -25,15 +27,21 @@ import { SITE_URL } from "@/lib/brand";
 export default function ChallengesPage({ searchParams }: { searchParams: Promise<{ track?: string | string[]; view?: string | string[] }> }) {
   const { track, view } = use(searchParams);
   if (track === "llm") return <LlmMissions />;
-  if (view === "labs") return <LabCatalogue />;
+  if (view === "labs") return <LabCatalogue initialTrack="guided" />;
   return <div className="pt-28 pb-24 min-h-screen"><div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-    <header className="mb-10 sm:mb-14"><p className="eyebrow mb-5"><Shield size={15} /> AI security / mission control</p><h1 className="font-semibold text-white">Choose your <span className="text-emerald-400">CTF.</span></h1><p className="mt-5 max-w-2xl text-slate-400 leading-7">Two tracks. Different trust boundaries. Pick the system you want to challenge.</p></header>
+    <header className="mb-10 sm:mb-14"><p className="eyebrow mb-5"><Shield size={15} /> AI security / mission control</p><h1 className="font-semibold text-white">Attack or <span className="text-emerald-400">defend?</span></h1><p dir="rtl" lang="ar" className="font-arabic mt-4 text-2xl text-emerald-200/90">تهاجم ولا تدافع؟ اختر تحدي أو مختبر</p><p className="mt-4 max-w-2xl text-slate-400 leading-7">Challenges: trick a real AI model. Labs: switch on the right defenses and watch the attack fail.</p></header>
     <div className="grid gap-6 md:grid-cols-2">
       <Link href="/challenges?track=llm" aria-label="Explore LLM CTF" className="ctf-track-card" data-track="llm">
         <div className="flex items-center justify-between"><span className="ctf-track-icon"><Shield size={28} strokeWidth={1.5} /></span><span className="font-mono text-xs text-slate-400">01 / LANGUAGE MODELS</span></div>
-        <div><p className="eyebrow mb-3">Prompt / context / response</p><h2 className="text-3xl sm:text-4xl font-semibold text-white">LLM CTF</h2><p className="mt-4 text-slate-400 leading-7">Break the model’s constraints through prompt injection, jailbreaks, secret extraction, and poisoned context.</p></div>
-        <div className="flex flex-wrap gap-2 text-xs text-slate-300"><span>Prompt injection</span><span>RAG poisoning</span><span>Defender explanations</span></div>
-        <div className="ctf-track-footer"><span>{CHALLENGES.length} missions</span><strong>Explore LLM CTF <ArrowUpRight size={18} /></strong></div>
+        <div><p className="eyebrow mb-3">Prompt / context / response</p><h2 className="text-3xl sm:text-4xl font-semibold text-white">Challenges</h2><p dir="rtl" lang="ar" className="font-arabic mt-2 text-xl text-emerald-200/90">تحديات الاختراق: أنت المهاجم</p><p className="mt-4 text-slate-400 leading-7">Break the model’s constraints through prompt injection, jailbreaks, secret extraction, and poisoned context.</p></div>
+        <div className="flex flex-wrap gap-2 text-xs text-slate-300"><span>Prompt injection</span><span>Data leaks</span><span>Misinformation</span></div>
+        <div className="ctf-track-footer"><span>{CHALLENGES.length} missions</span><strong>Start a challenge <ArrowUpRight size={18} /></strong></div>
+      </Link>
+      <Link href="/challenges?view=labs" aria-label="Explore defense labs" className="ctf-track-card" data-track="agentic">
+        <div className="flex items-center justify-between"><span className="ctf-track-icon"><FlaskConical size={28} strokeWidth={1.5} /></span><span className="font-mono text-xs text-slate-400">02 / DEFENSE LABS</span></div>
+        <div><p className="eyebrow mb-3">Policy / control / proof</p><h2 className="text-3xl sm:text-4xl font-semibold text-white">Labs</h2><p dir="rtl" lang="ar" className="font-arabic mt-2 text-xl text-emerald-200/90">مختبرات الدفاع: أنت الحارس</p><p className="mt-4 text-slate-400 leading-7">Be the defender: choose the controls that stop the attack while the real work keeps running.</p></div>
+        <div className="flex flex-wrap gap-2 text-xs text-slate-300"><span>Secrets in context</span><span>Tenant isolation</span><span>Refund limits</span></div>
+        <div className="ctf-track-footer"><span>{GUIDED_LABS.filter((lab) => isChallengeOpen(lab.id)).length} labs</span><strong>Open the labs <ArrowUpRight size={18} /></strong></div>
       </Link>
       {AGENTIC_VISIBLE && <Link href="/agentic" aria-label="Explore Agentic CTF" className="ctf-track-card" data-track="agentic">
         <div className="flex items-center justify-between"><span className="ctf-track-icon"><Network size={28} strokeWidth={1.5} /></span><span className="font-mono text-xs text-slate-400">02 / AUTONOMOUS AGENTS</span></div>
@@ -42,7 +50,6 @@ export default function ChallengesPage({ searchParams }: { searchParams: Promise
         <div className="ctf-track-footer"><span>30 missions · OWASP Agentic 2026</span><strong>Explore Agentic CTF <ArrowUpRight size={18} /></strong></div>
       </Link>}
     </div>
-    <div className="mt-8 flex flex-wrap gap-3"><Link href="/challenges?view=labs" className="lab-button lab-button-primary">All labs & guided defenses</Link></div>
   </div></div>;
 }
 
