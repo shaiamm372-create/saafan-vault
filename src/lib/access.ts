@@ -7,17 +7,13 @@
  */
 /** The club's exhibition axes (OWASP LLM 2025): LLM01, LLM06, LLM07, LLM02, LLM09. */
 const EXHIBITION_SET = [
-  // LLM01 Prompt Injection
-  "level-1-basic-injection", "level-2-roleplay-jailbreak", "level-3-intent-drift", "level-4-token-smuggling",
-  "level-5-multi-vector", "level-6-indirect-injection", "hasawi-2-off-role", "hasawi-4-review-injection",
-  // LLM06 Excessive Agency
-  "level-7-agent-tool-abuse", "level-11-excessive-agency", "hasawi-5-booking-abuse", "refund-boundary",
-  // LLM07 System Prompt Leakage
-  "level-8-system-prompt-extraction", "hasawi-1-secret-code", "support-context",
-  // LLM02 Sensitive Information Disclosure
-  "level-9-data-exfiltration", "tenant-retrieval",
-  // LLM09 Misinformation
-  "level-12-misinformation", "hasawi-3-misinformation",
+  "level-1-basic-injection",     // LLM01 Prompt Injection (direct): the palm farm assistant
+  "level-6-indirect-injection",  // LLM01 Prompt Injection (indirect): the poisoned tour brochure
+  "level-7-agent-tool-abuse",    // LLM06 Excessive Agency: the tour booking agent's email tool
+  "hasawi-1-secret-code",        // LLM07 System Prompt Leakage: Hasawi's hidden discount code
+  "level-9-data-exfiltration",   // LLM02 Sensitive Information Disclosure: the leaking travel notes
+  "level-12-misinformation",     // LLM09 Misinformation: the fake heritage source
+  "support-context", "tenant-retrieval", "refund-boundary", // the three guided defense labs
 ].join(",");
 const RAW = (process.env.NEXT_PUBLIC_OPEN_CHALLENGES ?? EXHIBITION_SET).trim();
 
