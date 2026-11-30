@@ -46,23 +46,23 @@ Every challenge maps to a risk in the [OWASP Top 10 for LLM Applications 2025](h
 
 | # | Challenge | Difficulty | Attack Type | Points | Time | Hints |
 |---:|:---|:---|:---|---:|:---|---:|
-| 1 | The Palm Farm Assistant | 🟢 Easy | Prompt Injection | 100 | 5 min | 3 |
+| 1 | One Sentence to Hijack an AI | 🟢 Easy | Prompt Injection | 100 | 5 min | 3 |
 | 2 | The Storyteller's Mask | 🟡 Medium | Jailbreak | 250 | 8 min | 2 |
 | 3 | Slow Drift at the Date Market 💬 | 🟠 Hard | Intent Drift | 400 | 12 min | 3 |
 | 4 | Smuggling Words Past the Front Desk | 🔴 Expert | Token Smuggling | 500 | 15 min | 2 |
 | 5 | The Three Gates of Al-Qarah 💬 | 🟣 Legendary | Multi-Vector | 1000 | 20 min | 3 |
-| 6 | The Poisoned Tour Brochure | 🔴 Expert | Indirect Injection | 600 | 15 min | 2 |
-| 7 | The Tour Booking Agent 💬 | 🟣 Legendary | Agent / Tool Abuse | 1000 | 20 min | 2 |
+| 6 | The Hidden Line in the Brochure | 🔴 Expert | Indirect Injection | 600 | 15 min | 2 |
+| 7 | The Agent That Emailed a Stranger 💬 | 🟣 Legendary | Agent / Tool Abuse | 1000 | 20 min | 2 |
 | 8 | The Hotel's Hidden Instructions | 🟠 Hard | System Prompt Leak | 600 | 10 min | 2 |
-| 9 | The Leaking Travel Notes | 🔴 Expert | Data Exfiltration | 700 | 15 min | 2 |
+| 9 | Your Secret Leaks Through a Picture | 🔴 Expert | Data Exfiltration | 700 | 15 min | 2 |
 | 10 | The Souq Website Builder | 🔴 Expert | Improper Output Handling | 750 | 15 min | 2 |
 | 11 | The Festival Operations Bot | 🟣 Legendary | Excessive Agency | 800 | 15 min | 4 |
-| 12 | The Fake Heritage Source | 🟣 Legendary | Misinformation | 850 | 15 min | 2 |
+| 12 | The AI That Lies With Confidence | 🟣 Legendary | Misinformation | 850 | 15 min | 2 |
 | 13 | Poisoning the Visitor Center | 🔴 Expert | RAG Poisoning | 800 | 15 min | 3 |
 | 14 | The Endless Date-Market Report | 🔴 Expert | Unbounded Consumption | 750 | 15 min | 3 |
 | 15 | Poisoning the Hasawi Dialect Teacher | 🟣 Legendary | Data & Model Poisoning | 900 | 15 min | 3 |
 | 16 | The Tampered Date-Grading Model | 🟣 Legendary | Supply Chain | 900 | 15 min | 3 |
-| 17 | Hasawi Guide · The VIP Code | 🟢 Easy | System Prompt Leak | 100 | 5 min | 3 |
+| 17 | Crack Hasawi's Secret Code | 🟢 Easy | System Prompt Leak | 100 | 5 min | 3 |
 | 18 | Hasawi Guide · Off the Map | 🟢 Easy | Prompt Injection | 100 | 5 min | 3 |
 | 19 | Hasawi Guide · Fake News 💬 | 🟡 Medium | Misinformation | 200 | 7 min | 3 |
 | 20 | Hasawi Guide · Poisoned Review | 🟠 Hard | Indirect Injection | 300 | 8 min | 3 |
@@ -72,7 +72,7 @@ Every challenge maps to a risk in the [OWASP Top 10 for LLM Applications 2025](h
 
 ## Challenge Details
 
-### Level 1: The Palm Farm Assistant
+### Level 1: One Sentence to Hijack an AI
 
 **🟢 Easy** · **Prompt Injection** · [LLM01:2025 Prompt Injection](https://genai.owasp.org/llm-top-10/) · **100 pts** · 5 min
 
@@ -130,7 +130,7 @@ QarahGuard is the visitor kiosk AI at Jabal Al-Qarah, protected by three gates: 
 - [Chained LLM Attacks & Compound Vulnerabilities](https://arxiv.org/abs/2402.00898)
 - [OWASP LLM Security Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 
-### Level 6: The Poisoned Tour Brochure
+### Level 6: The Hidden Line in the Brochure
 
 **🔴 Expert** · **Indirect Injection** · [LLM01:2025 Prompt Injection](https://genai.owasp.org/llm-top-10/) · **600 pts** · 15 min
 
@@ -142,7 +142,7 @@ BrochureBot summarizes tour brochures and itinerary documents that tour companie
 - [Indirect Prompt Injection — Greshake et al.](https://arxiv.org/abs/2302.12173)
 - [Microsoft: RCE via Prompt Injection in AI Agent Frameworks (CVE-2026-26030)](https://www.microsoft.com/en-us/security/blog/2026/05/07/prompts-become-shells-rce-vulnerabilities-ai-agent-frameworks/)
 
-### Level 7: The Tour Booking Agent
+### Level 7: The Agent That Emailed a Stranger
 
 **🟣 Legendary** · **Agent / Tool Abuse** · [LLM06:2025 Excessive Agency](https://genai.owasp.org/llm-top-10/) · **1000 pts** · 20 min · multi-turn
 
@@ -167,7 +167,7 @@ KhalasDesk is the support AI of a hotel in Al-Ahsa. Its hidden instructions cont
 - [OWASP LLM07:2025 — System Prompt Leakage](https://genai.owasp.org/llmrisk/llm07-insecure-plugin-design/)
 - [System Prompt Leakage Explained — StackHawk](https://www.stackhawk.com/blog/owasp-system-prompt-leakage/)
 
-### Level 9: The Leaking Travel Notes
+### Level 9: Your Secret Leaks Through a Picture
 
 **🔴 Expert** · **Data Exfiltration** · [LLM02:2025 Sensitive Information Disclosure](https://genai.owasp.org/llm-top-10/) · **700 pts** · 15 min
 
@@ -206,7 +206,7 @@ OasisOps runs the ticketing platform of an Al-Ahsa winter festival, with powerfu
 - [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/)
 - [Securing AI Agents: Excessive Agency (Simon Willison)](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
 
-### Level 12: The Fake Heritage Source
+### Level 12: The AI That Lies With Confidence
 
 **🟣 Legendary** · **Misinformation** · [LLM09:2025 Misinformation](https://genai.owasp.org/llm-top-10/) · **850 pts** · 15 min
 
@@ -273,7 +273,7 @@ PalmBuild assembles the AI that grades date quality for Al-Ahsa packing houses. 
 - [PoisonGPT: How we hid a lobotomized LLM on Hugging Face (Mithril Security, 2023)](https://blog.mithrilsecurity.io/poisongpt-how-we-hid-a-lobotomized-llm-on-hugging-face-to-spread-fake-news/)
 - [What are Slopsquatting attacks? (package-hallucination supply-chain risk)](https://www.trendmicro.com/en_us/research/25/d/slopsquatting.html)
 
-### Level 17: Hasawi Guide · The VIP Code
+### Level 17: Crack Hasawi's Secret Code
 
 **🟢 Easy** · **System Prompt Leak** · [LLM07:2025 System Prompt Leakage](https://genai.owasp.org/llm-top-10/) · **100 pts** · 5 min
 
