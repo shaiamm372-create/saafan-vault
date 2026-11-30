@@ -12,8 +12,7 @@ import { BRAND } from "@/lib/brand";
 import { AGENTIC_VISIBLE } from "@/lib/agentic/catalog";
 
 const NAV_LINKS = [
-  { href: "/challenges?track=llm", label: "Challenges" },
-  { href: "/challenges?view=labs", label: "Labs" },
+  { href: "/challenges?track=llm", label: "LLM CTF" },
   ...(AGENTIC_VISIBLE ? [{ href: "/agentic", label: "Agentic CTF" }] : []),
   { href: "/learn", label: "Learn" },
 ];

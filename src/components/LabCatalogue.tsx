@@ -13,8 +13,8 @@ const entries = [
   ...CHALLENGES.map((lab) => ({ id: lab.id, title: lab.title, titleAr: CHALLENGES_AR[lab.id]?.title, description: lab.goal, href: `/challenges/${lab.id}`, track: "llm", level: lab.difficulty === "easy" ? "Foundation" : lab.difficulty === "medium" ? "Advanced" : "Expert", topic: lab.attackType.replaceAll("-", " "), mode: "Simulated practice", lesson: lab.attackType === "indirect-injection" ? "indirect-injection" : lab.attackType === "data-exfiltration" || lab.attackType === "system-prompt-leak" ? "sensitive-context" : "trust-boundaries" })),
   ...AGENTIC_MISSIONS.map((lab) => ({ id: lab.id, title: lab.title, description: LAB_BRIEFINGS[lab.id].objective, href: `/agentic/${lab.id}`, track: "agentic", level: lab.stage, topic: `${lab.code} · ${lab.role}`, mode: lab.role === "defender" ? "Defense evaluation" : "Scripted practice", lesson: lab.code === "ASI01" || lab.code === "ASI06" ? "indirect-injection" : lab.code === "ASI02" ? "tool-authorization" : "evidence-and-defense" })),
 ];
-export default function LabCatalogue({ initialTrack = "all" }: { initialTrack?: string }) {
-  const [query, setQuery] = useState(""); const [track, setTrack] = useState(initialTrack); const [level, setLevel] = useState("all"); const [expanded, setExpanded] = useState(false);
+export default function LabCatalogue() {
+  const [query, setQuery] = useState(""); const [track, setTrack] = useState("all"); const [level, setLevel] = useState("all"); const [expanded, setExpanded] = useState(false);
   const [live, setLive] = useState({ llm: false, agentic: false, defense: false, checked: false, failed: false });
   const progress = useLearningProgress();
   useEffect(() => {
