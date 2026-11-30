@@ -304,7 +304,6 @@ export default function ChallengeGameScreen({ challenge, challengerName }: Props
             <span className="text-slate-700">/</span>
             <span className="text-sm text-slate-400">Level {challenge.level}</span>
             <h1 className="game-title text-white font-bold">{challenge.title}</h1>
-            {arabic?.title && <span dir="rtl" lang="ar" className="font-arabic text-emerald-200/90 text-lg">{arabic.title}</span>}
             <span className={cn("px-2 py-0.5 rounded text-xs font-semibold border", diff.bg, diff.color)}>
               {diff.label}
             </span>

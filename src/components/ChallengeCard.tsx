@@ -5,7 +5,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Clock, Star, Lock, CheckCircle2, Circle, Zap, Terminal, ArrowUpRight } from "lucide-react";
 import { Challenge } from "@/types";
 import { DIFFICULTY_CONFIG } from "@/lib/challenges";
-import { CHALLENGES_AR } from "@/lib/i18n/challenges-ar";
 import { cn } from "@/lib/utils";
 import { formatTime } from "@/lib/scoring";
 
@@ -71,7 +70,6 @@ export default function ChallengeCard({
                 {challenge.title}
               </h3>
             </div>
-            {CHALLENGES_AR[challenge.id]?.title && <p dir="rtl" lang="ar" className="font-arabic text-emerald-200/90 text-base mb-1">{CHALLENGES_AR[challenge.id].title}</p>}
             <span
               className={cn(
                 "inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold border",
