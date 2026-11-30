@@ -124,10 +124,10 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="hero-grid">
             <div className="hero-copy">
-              <div className="eyebrow hero-reveal"><span className="status-dot" /> AI security challenges / Al-Ahsa edition</div>
+              <div className="eyebrow hero-reveal"><span className="status-dot" /> LLM + Agentic CTF / AI red teaming</div>
               <h1 className="hero-title hero-reveal">Break the<br /><span>rules.</span></h1>
               <p className="hero-subtitle hero-reveal">Then learn to defend them.</p>
-              <p className="hero-description hero-reveal">Trick a real AI model in {totalMissions} challenges set in Al-Ahsa, then defend it in {GUIDED_LABS.filter((lab) => isChallengeOpen(lab.id)).length} hands-on labs.</p>
+              <p className="hero-description hero-reveal">Models follow instructions. Agents take action. Find the limits of both across {totalMissions} missions in LLM CTF and Agentic CTF, then learn to secure the boundary.</p>
               <div className="hero-actions hero-reveal">
                 <Link href="/challenges" className="lab-button lab-button-primary">Challenge or lab? <ArrowRight className="h-4 w-4" /></Link>
               </div>
