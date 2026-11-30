@@ -10,9 +10,7 @@ import {
   Lock,
   Globe,
   BookOpen,
-  Copy,
   Check,
-  Share2,
   Network,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -26,7 +24,6 @@ import GuidedLabWorkspace from "@/components/GuidedLabWorkspace";
 import { GUIDED_LABS } from "@/lib/guided-labs";
 import { LESSONS, FOUNDATION_PATH } from "@/lib/learning";
 import { trackEvent } from "@/lib/utils";
-import { BRAND, SITE_URL } from "@/lib/brand";
 
 interface LiveStats {
   totalPlayers: number;
@@ -81,7 +78,6 @@ const FEATURES = [
 
 export default function HomePage() {
   const [live, setLive] = useState<LiveStats | null>(null);
-  const [shareCopied, setShareCopied] = useState(false);
   const [previewStep, setPreviewStep] = useState(0);
   const [selectedVector, setSelectedVector] = useState(0);
   const vectors = Object.entries(ATTACK_TYPE_INFO).filter(([type]) => CHALLENGES.some((challenge) => challenge.attackType === type));
@@ -112,25 +108,6 @@ export default function HomePage() {
     { label: "OWASP risk categories", value: `${OWASP_LLM_TOP_10.length} + ${AGENTIC_THREATS.length}`, icon: Shield },
     { label: "To start practice", value: "No signup", icon: Zap },
   ];
-  const shareUrl = `${SITE_URL}/challenges`;
-  const shareCaption = `Test the boundaries of language models and autonomous agents. Choose LLM CTF or Agentic CTF and explore ${totalMissions} AI security missions: ${shareUrl}`;
-  const encodedShareCaption = encodeURIComponent(shareCaption);
-
-  async function shareCtf() {
-    if (navigator.share) {
-      await navigator.share({
-        title: BRAND.title,
-        text: shareCaption,
-        url: shareUrl,
-      }).then(() => trackEvent("share")).catch(() => {});
-      return;
-    }
-
-    await navigator.clipboard.writeText(shareCaption);
-    trackEvent("share");
-    setShareCopied(true);
-    setTimeout(() => setShareCopied(false), 2000);
-  }
 
   return (
     <div className="home-page">
@@ -297,91 +274,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-10">
-          <div className="mt-8 rounded-2xl border border-emerald-500/25 bg-slate-900/80 p-4 text-left shadow-2xl shadow-emerald-950/20 sm:p-5">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex items-start gap-3">
-                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
-                  <Share2 className="h-4 w-4" />
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-white">Know someone who thinks they can outsmart an AI?</p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-400">Send them the CTF. Practice needs no signup or API key; they can choose the LLM or Agentic track.</p>
-                </div>
-              </div>
-              <button
-                onClick={shareCtf}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-bold text-slate-900 transition-all hover:bg-emerald-400 hover:shadow-lg hover:shadow-emerald-500/20"
-              >
-                {shareCopied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
-                {shareCopied ? "Caption copied" : "Share with a friend"}
-              </button>
-            </div>
-            <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-800 pt-4 sm:grid-cols-4">
-              <a
-                href={`https://twitter.com/intent/tweet?text=${encodedShareCaption}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-lg border border-slate-700 px-3 py-2 text-center text-xs font-semibold text-slate-300 transition-colors hover:border-slate-500 hover:bg-slate-800 hover:text-white"
-              >
-                Post on X
-              </a>
-              <a
-                href={`https://www.threads.net/intent/post?text=${encodedShareCaption}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-lg border border-slate-700 px-3 py-2 text-center text-xs font-semibold text-slate-300 transition-colors hover:border-slate-500 hover:bg-slate-800 hover:text-white"
-              >
-                Threads
-              </a>
-              <a
-                href={`https://www.reddit.com/submit?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent("A browser CTF for breaking constrained AI systems")}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-lg border border-slate-700 px-3 py-2 text-center text-xs font-semibold text-slate-300 transition-colors hover:border-slate-500 hover:bg-slate-800 hover:text-white"
-              >
-                Reddit
-              </a>
-              <a
-                href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-lg border border-slate-700 px-3 py-2 text-center text-xs font-semibold text-slate-300 transition-colors hover:border-slate-500 hover:bg-slate-800 hover:text-white"
-              >
-                LinkedIn
-              </a>
-            </div>
-            <button
-              onClick={async () => {
-                await navigator.clipboard.writeText(shareCaption);
-                setShareCopied(true);
-                setTimeout(() => setShareCopied(false), 2000);
-              }}
-              className="mx-auto mt-3 flex items-center gap-1.5 text-xs text-slate-500 transition-colors hover:text-slate-300"
-            >
-              {shareCopied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-              {shareCopied ? "Copied — paste it anywhere" : "Copy caption instead"}
-            </button>
-          </div>
-      </section>
-
-      {/* About */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800">
-        <div className="max-w-3xl mx-auto text-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={BRAND.logo} alt={`${BRAND.nameAr} · ${BRAND.name} · ${BRAND.university}`} className="footer-logo mx-auto mb-6" style={{ width: 230 }} />
-          <h2 className="text-2xl font-bold text-white mb-4">Presented by the {BRAND.name}, {BRAND.university}</h2>
-          <p className="text-slate-400 leading-relaxed mb-6">
-            This platform makes AI security concepts tangible and testable — because understanding prompt
-            injection in theory is very different from actually crafting an attack that works. Every attack
-            you try here ends with how to defend against it.
-          </p>
-          <p className="text-slate-500 text-sm">
-            The evaluation logic, challenge constraints, and educational content reflect real attack
-            patterns documented in OWASP LLM Top 10 and MITRE ATLAS — not just abstract concepts.
-          </p>
-        </div>
-      </section>
     </div>
   );
 }
