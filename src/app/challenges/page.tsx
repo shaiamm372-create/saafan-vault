@@ -73,14 +73,14 @@ function LlmMissions() {
         <div className="mb-8">
           <div className="eyebrow mb-5">
             <Shield className="h-4 w-4" />
-            LLM CTF · 21 MISSIONS
+            LLM CTF · {CHALLENGES.length} MISSIONS
           </div>
           <h1 className="font-semibold text-white mb-5">LLM missions</h1>
           <Link href="/challenges" className="lab-button lab-button-secondary mb-5"><ArrowLeft size={16} /> Switch CTF track</Link>
           <p className="text-slate-400 max-w-2xl leading-relaxed">
-            {CHALLENGES.length} progressively difficult challenges spanning the full OWASP LLM
-            Top 10 (2025) — from basic prompt injection to agent tool-abuse, data exfiltration,
-            RAG poisoning, and supply-chain attacks.
+            {CHALLENGES.length} challenges set in Al-Ahsa, built on the OWASP LLM Top 10 (2025):
+            prompt injection, excessive agency, system prompt leakage, sensitive data disclosure,
+            and misinformation.
           </p>
           {solvedCount > 0 && (
             <button
