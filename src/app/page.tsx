@@ -12,7 +12,6 @@ import {
   BookOpen,
   Check,
   Network,
-  FlaskConical,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useMotionValue, useSpring, useMotionTemplate } from "framer-motion";
@@ -21,7 +20,6 @@ import { ATTACK_TYPE_INFO } from "@/lib/attack-metadata";
 import { TOTAL_CHALLENGES } from "@/lib/scoring";
 import { OWASP_LLM_TOP_10 } from "@/lib/owasp";
 import { AGENTIC_MISSIONS, AGENTIC_THREATS, AGENTIC_VISIBLE } from "@/lib/agentic/catalog";
-import { isChallengeOpen } from "@/lib/access";
 import GuidedLabWorkspace from "@/components/GuidedLabWorkspace";
 import { GUIDED_LABS } from "@/lib/guided-labs";
 import { LESSONS, FOUNDATION_PATH } from "@/lib/learning";
@@ -191,10 +189,9 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 pt-12 pb-8" aria-label="CTF tracks">
-        <div className="section-heading mb-8"><p className="eyebrow mb-4">Two paths / one mission control</p><h2 className="section-title mb-3">Attack or defend?</h2><p className="text-slate-400">Pick a challenge to attack an AI, or a lab to defend one.</p></div>
+        <div className="section-heading mb-8"><p className="eyebrow mb-4">Two tracks / one mission control</p><h2 className="section-title mb-3">Models think. Agents act.</h2><p className="text-slate-400">Choose the boundaries you want to explore.</p></div>
         <div className="grid gap-6 md:grid-cols-2">
-          <article className="lab-panel p-7 sm:p-9"><div className="flex items-center justify-between mb-6"><Shield size={30} strokeWidth={1.5} className="text-emerald-400" /><span className="font-mono text-xs text-slate-400">{TOTAL_CHALLENGES} MISSIONS</span></div><h3 className="text-3xl font-semibold text-white">Challenges</h3><p dir="rtl" lang="ar" className="font-arabic mt-2 text-xl text-emerald-200/90">تحديات الاختراق: أنت المهاجم</p><p className="mt-4 text-slate-400 leading-7">Trick a real AI model set in Al-Ahsa: inject prompts, leak secrets, and expose made-up facts.</p><p className="mt-6 text-sm text-emerald-300">Live AI model · Instant feedback · Defender explanations</p><Link href="/challenges?track=llm" className="lab-button lab-button-secondary mt-6">Start a challenge <ArrowRight size={16} /></Link></article>
-          <article className="lab-panel p-7 sm:p-9"><div className="flex items-center justify-between mb-6"><FlaskConical size={30} strokeWidth={1.5} className="text-blue-400" /><span className="font-mono text-xs text-slate-400">{GUIDED_LABS.filter((lab) => isChallengeOpen(lab.id)).length} LABS</span></div><h3 className="text-3xl font-semibold text-white">Labs</h3><p dir="rtl" lang="ar" className="font-arabic mt-2 text-xl text-blue-200/90">مختبرات الدفاع: أنت الحارس</p><p className="mt-4 text-slate-400 leading-7">Be the defender: switch on the right controls, stop the attack, and keep the real work running.</p><p className="mt-6 text-sm text-blue-300">Secrets in context · Tenant isolation · Refund limits</p><Link href="/challenges?view=labs" className="lab-button lab-button-secondary mt-6">Open the labs <ArrowRight size={16} /></Link></article>
+          <article className="lab-panel p-7 sm:p-9"><div className="flex items-center justify-between mb-6"><Shield size={30} strokeWidth={1.5} className="text-emerald-400" /><span className="font-mono text-xs text-slate-400">{TOTAL_CHALLENGES} MISSIONS</span></div><h3 className="text-3xl font-semibold text-white">LLM CTF</h3><p className="mt-4 text-slate-400 leading-7">Test what a model says. Craft prompt injections, extract protected information, and poison retrieved context.</p><p className="mt-6 text-sm text-emerald-300">Prompt challenges · Instant feedback · Defender explanations</p><Link href="/challenges?track=llm" className="lab-button lab-button-secondary mt-6">Explore LLM CTF <ArrowRight size={16} /></Link></article>
           {AGENTIC_VISIBLE && <article className="lab-panel p-7 sm:p-9"><div className="flex items-center justify-between mb-6"><Network size={30} strokeWidth={1.5} className="text-blue-400" /><span className="font-mono text-xs text-slate-400">{AGENTIC_MISSIONS.length} MISSIONS</span></div><h3 className="text-3xl font-semibold text-white">Agentic CTF</h3><p className="mt-4 text-slate-400 leading-7">Test what an agent does. Explore tool misuse, identity abuse, poisoned memory, and rogue-agent containment.</p><p className="mt-6 text-sm text-blue-300">Executed tool traces · Fresh mock state · Defense replay</p><Link href="/agentic" className="lab-button lab-button-secondary mt-6">Explore Agentic CTF <ArrowRight size={16} /></Link></article>}
         </div>
         <div className="mt-8"><Link href="/challenges" className="lab-button lab-button-primary">Challenge or lab? <ArrowRight size={17} /></Link><p className="mt-4 text-xs leading-6 text-slate-400">Pick a challenge (attack a real AI model) or a lab (be the defender) on the next screen. Free, no sign-up.</p></div>
