@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Challenge, AttackResult, AttemptRecord, ConversationMessage } from "@/types";
+import { AGENTIC_VISIBLE } from "@/lib/agentic/catalog";
 import { CHALLENGES, DIFFICULTY_CONFIG } from "@/lib/challenges";
 import { formatTime } from "@/lib/scoring";
 import { ATTACK_TYPE_INFO } from "@/lib/attack-metadata";
@@ -634,11 +635,11 @@ export default function ChallengeGameScreen({ challenge, challengerName }: Props
                     </Link>
                   ) : (
                     <Link
-                      href="/agentic"
+                      href={AGENTIC_VISIBLE ? "/agentic" : "/challenges?track=llm"}
                       className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-semibold text-sm transition-colors"
                     >
                       <Trophy className="h-4 w-4" />
-                      Next: the Agentic CTF
+                      {AGENTIC_VISIBLE ? "Next: the Agentic CTF" : "Back to all missions"}
                     </Link>
                   )}
                   <Link

@@ -1,6 +1,7 @@
 import { Challenge } from "@/types";
 import { HASAWI_CHALLENGES } from "@/lib/hasawi-challenges";
 import { applyAhsaTheme } from "@/lib/ahsa-theme";
+import { isChallengeOpen } from "@/lib/access";
 
 const ALL_CHALLENGES: Challenge[] = [
   {
@@ -1242,7 +1243,8 @@ ALL_CHALLENGES.push(...HASAWI_CHALLENGES);
 // The club's Al-Ahsa story for levels 1–16 (same lessons and checks, new characters).
 ALL_CHALLENGES.forEach(applyAhsaTheme);
 
-export const CHALLENGES = ALL_CHALLENGES;
+/** Only the challenges that are open on this deployment; hidden ones 404 everywhere. */
+export const CHALLENGES = ALL_CHALLENGES.filter((challenge) => isChallengeOpen(challenge.id));
 
 export const AISYWLC_MISSION_IDS = [
   "level-1-basic-injection",
@@ -1268,7 +1270,8 @@ export function getWeeklyChallenge(): Challenge {
   const day = 24 * 60 * 60 * 1000;
   const weekNumber = Math.floor((Date.now() + 3 * day) / (7 * day));
   // Rotate through expert+ challenges (levels 4-7) for weekly
-  const pool = ALL_CHALLENGES.filter((c) => c.level >= 4);
+  const pool = CHALLENGES.filter((c) => c.level >= 4);
+  if (!pool.length) return CHALLENGES[0];
   return pool[weekNumber % pool.length];
 }
 
@@ -1279,7 +1282,7 @@ export function getCurrentSeason(): string {
 }
 
 export function getChallengeById(id: string): Challenge | undefined {
-  return ALL_CHALLENGES.find((c) => c.id === id);
+  return CHALLENGES.find((c) => c.id === id);
 }
 
 export const DIFFICULTY_CONFIG: Record<

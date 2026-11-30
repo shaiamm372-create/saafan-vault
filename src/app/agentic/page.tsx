@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { ArrowUpRight, Network, Shield } from "lucide-react";
 import AgenticCatalog from "@/components/AgenticCatalog";
-import { AGENTIC_SOURCE } from "@/lib/agentic/catalog";
+import { AGENTIC_SOURCE, AGENTIC_VISIBLE } from "@/lib/agentic/catalog";
+import { notFound } from "next/navigation";
 
 export const metadata = { title: "Agentic Security Lab", description: "Play 30 missions across the OWASP Agentic Top 10 for 2026, with isolated tools and server-verified defenses." };
 
 export default function AgenticPage() {
+  if (!AGENTIC_VISIBLE) notFound();
   return <div className="agentic-lab pt-28 pb-20">
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <header className="agentic-intro">

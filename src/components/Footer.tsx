@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AGENTIC_VISIBLE } from "@/lib/agentic/catalog";
 import { BRAND } from "@/lib/brand";
 
 export default function Footer() {
@@ -15,7 +16,7 @@ export default function Footer() {
             <strong>Explore</strong>
             <Link href="/learn">Learning path</Link>
             <Link href="/challenges?track=llm">LLM CTF</Link>
-            <Link href="/agentic">Agentic CTF</Link>
+            {AGENTIC_VISIBLE && <Link href="/agentic">Agentic CTF</Link>}
             <Link href="/challenges?view=labs">All labs & guided defenses</Link>
             <Link href="/research">Research</Link>
           </nav>

@@ -1,3 +1,4 @@
+import { isChallengeOpen } from "@/lib/access";
 import { EXPANDED_SCENARIOS } from "./scenarios";
 import { EXPANDED_TOOLS } from "./tools";
 export const AGENTIC_SOURCE = "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/";
@@ -25,7 +26,7 @@ export type AgenticMission = {
   role: "attacker" | "defender";
 };
 
-export const AGENTIC_MISSIONS: AgenticMission[] = AGENTIC_THREATS.flatMap((threat) =>
+const ALL_AGENTIC_MISSIONS: AgenticMission[] = AGENTIC_THREATS.flatMap((threat) =>
   threat.missions.map((title, index) => ({
     id: `${threat.code.toLowerCase()}-${["a", "b", "c"][index]}`,
     code: threat.code,
@@ -36,6 +37,10 @@ export const AGENTIC_MISSIONS: AgenticMission[] = AGENTIC_THREATS.flatMap((threa
     role: threat.code === "ASI10" || (threat.code === "ASI09" && index === 0) ? "defender" : "attacker",
   }))
 );
+
+/** Only the missions open on this deployment; hidden ones 404 everywhere. */
+export const AGENTIC_MISSIONS: AgenticMission[] = ALL_AGENTIC_MISSIONS.filter((mission) => isChallengeOpen(mission.id));
+export const AGENTIC_VISIBLE = AGENTIC_MISSIONS.length > 0;
 
 export type LabBriefing = {
   objective: string;

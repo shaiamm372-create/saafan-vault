@@ -9,10 +9,11 @@ import { cn } from "@/lib/utils";
 import { useCohortPlayer } from "@/hooks/useCohortPlayer";
 import { usePlayer } from "@/hooks/usePlayer";
 import { BRAND } from "@/lib/brand";
+import { AGENTIC_VISIBLE } from "@/lib/agentic/catalog";
 
 const NAV_LINKS = [
   { href: "/challenges?track=llm", label: "LLM CTF" },
-  { href: "/agentic", label: "Agentic CTF" },
+  ...(AGENTIC_VISIBLE ? [{ href: "/agentic", label: "Agentic CTF" }] : []),
   { href: "/learn", label: "Learn" },
 ];
 
