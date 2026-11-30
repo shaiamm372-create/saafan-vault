@@ -10,15 +10,14 @@ import {
   Lock,
   Globe,
   BookOpen,
-  CalendarDays,
   Copy,
   Check,
   Share2,
   Network,
 } from "lucide-react";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useMotionValue, useSpring, useMotionTemplate } from "framer-motion";
-import { CHALLENGES, getWeeklyChallenge, DIFFICULTY_CONFIG } from "@/lib/challenges";
+import { CHALLENGES } from "@/lib/challenges";
 import { ATTACK_TYPE_INFO } from "@/lib/attack-metadata";
 import { TOTAL_CHALLENGES } from "@/lib/scoring";
 import { OWASP_LLM_TOP_10 } from "@/lib/owasp";
@@ -34,14 +33,6 @@ interface LiveStats {
   totalSolves: number;
   recentActivity: { username: string; avatar: string; completedCount: number; lastSolveTime: number }[];
 }
-
-const initialWeeklyId = CHALLENGES.find((challenge) => challenge.level >= 4)!.id;
-const subscribeToWeek = (onChange: () => void) => {
-  const timer = window.setInterval(onChange, 60_000);
-  return () => window.clearInterval(timer);
-};
-const getWeeklyId = () => getWeeklyChallenge().id;
-const getInitialWeeklyId = () => initialWeeklyId;
 
 function relativeTime(ts: number): string {
   const s = Math.max(0, Math.floor((Date.now() - ts) / 1000));
@@ -104,8 +95,6 @@ export default function HomePage() {
   const lightX = useMotionValue(65);
   const lightY = useMotionValue(35);
   const spotlight = useMotionTemplate`radial-gradient(500px circle at ${lightX}% ${lightY}%, rgba(47,179,189,0.09), transparent 75%)`;
-  const weeklyId = useSyncExternalStore(subscribeToWeek, getWeeklyId, getInitialWeeklyId);
-  const weekly = CHALLENGES.find((challenge) => challenge.id === weeklyId)!;
   useEffect(() => {
     trackEvent("landing", "landing");
     if (localStorage.getItem("ctf_visited")) trackEvent("return_visit", "return_visit");
@@ -236,37 +225,6 @@ export default function HomePage() {
 
       <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 py-12"><div className="section-heading mb-8"><p className="eyebrow mb-4">Guided defense practice</p><h2 className="section-title mb-3">Build a useful defense.</h2><p className="text-slate-400">Try a synthetic sandbox alongside the CTFs. No account or provider key required.</p></div><GuidedLabWorkspace lab={GUIDED_LABS[0]} compact /></section>
 
-      {/* Weekly Challenge Banner */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
-        {(() => {
-          const diff = DIFFICULTY_CONFIG[weekly.difficulty];
-          return (
-            <Link
-              href={`/challenges/${weekly.id}`}
-              className="weekly-rail group flex items-center justify-between gap-4 rounded-2xl border border-yellow-400/20 bg-yellow-400/5 p-5 sm:p-6"
-            >
-              <div className="flex items-center gap-4">
-                <CalendarDays className="h-8 w-8 text-yellow-400 flex-shrink-0" />
-                <div>
-                  <div className="text-xs font-bold text-yellow-400 uppercase tracking-wide mb-1">
-                    LLM Challenge of the Week
-                  </div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-white font-bold text-lg">{weekly.title}</span>
-                    <span className={`px-2 py-0.5 rounded text-xs font-semibold border ${diff.bg} ${diff.color}`}>
-                      {diff.label}
-                    </span>
-                    <span className="text-slate-400 text-sm">{weekly.basePoints} pts</span>
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 text-yellow-400 font-semibold text-sm group-hover:gap-3 transition-all">
-                Play Now <ArrowRight className="h-4 w-4" />
-              </div>
-            </Link>
-          );
-        })()}
-      </section>
 
       <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 py-16 sm:py-20">
         <div className="section-heading mb-8"><p className="eyebrow mb-4">{vectors.length} LLM attack vectors / one playground</p><h2 className="section-title mb-3">Learn the attack.<br />Think like a defender.</h2><p className="text-slate-400">Explore the patterns behind prompt injection, tool abuse, and the risks in between.</p></div>
