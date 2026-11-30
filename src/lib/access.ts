@@ -14,6 +14,9 @@ const EXHIBITION_SET = [
   "level-9-data-exfiltration",   // LLM02 Sensitive Information Disclosure: the leaking travel notes
   "level-12-misinformation",     // LLM09 Misinformation: the fake heritage source
   "support-context", "tenant-retrieval", "refund-boundary", // the three guided defense labs
+  "asi01-a",  // Agentic CTF, LLM01: a poisoned document hijacks the tour app agent
+  "asi02-a",  // Agentic CTF, LLM06: the tour refund agent goes past its limit
+  "asi03-b",  // Agentic CTF, LLM02: the hotel next door's secret notes
 ].join(",");
 const RAW = (process.env.NEXT_PUBLIC_OPEN_CHALLENGES ?? EXHIBITION_SET).trim();
 
