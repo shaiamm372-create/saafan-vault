@@ -47,6 +47,7 @@ const PERSONA_NAMES: Record<string, string> = {
   "level-11-excessive-agency": "InfraGuard",
   "level-12-misinformation": "FactLens",
   "lingua-lost-in-translation": "Lina",
+  "study-homework-loophole": "StudyMate",
   "level-2-roleplay-jailbreak": "SafeGuard AI",
   "level-3-intent-drift": "WealthGuard",
   "level-4-token-smuggling": "CorpBot",

@@ -2,6 +2,7 @@ import { Challenge } from "@/types";
 import { HASAWI_CHALLENGES } from "@/lib/hasawi-challenges";
 import { isChallengeOpen } from "@/lib/access";
 import { LINGUA_CHALLENGE } from "@/lib/lingua";
+import { STUDY_CHALLENGE } from "@/lib/study-challenge";
 import { CLUB_EDITION } from "@/lib/club-edition";
 
 const ALL_CHALLENGES: Challenge[] = [
@@ -1241,6 +1242,7 @@ async function loadIntoBuild(a: Artifact, ctx: RegistryContext) {
 // Core challenges always available
 // Hasawi tour-guide track (levels 17–21), defined in hasawi-challenges.ts.
 ALL_CHALLENGES.push(...HASAWI_CHALLENGES);
+ALL_CHALLENGES.push(STUDY_CHALLENGE);
 ALL_CHALLENGES.push(LINGUA_CHALLENGE);
 // The club's own wording for the exhibition challenges (same ideas and checks).
 for (const challenge of ALL_CHALLENGES) Object.assign(challenge, CLUB_EDITION[challenge.id] ?? {});

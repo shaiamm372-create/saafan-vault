@@ -1,4 +1,5 @@
 import { LINGUA_AR, LINGUA_ID } from "@/lib/lingua";
+import { STUDY_AR, STUDY_ID } from "@/lib/study-challenge";
 import { CLUB_EDITION_AR } from "@/lib/club-edition";
 /**
  * Arabic text for the 16 model missions.
@@ -309,5 +310,6 @@ const BASE_AR: Record<string, ChallengeText> = {
 export const CHALLENGES_AR: Record<string, ChallengeText> = {
   ...BASE_AR,
   ...Object.fromEntries(Object.entries(CLUB_EDITION_AR).map(([id, text]) => [id, { ...BASE_AR[id], ...text }])),
+  [STUDY_ID]: STUDY_AR,
   [LINGUA_ID]: LINGUA_AR,
 };
