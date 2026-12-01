@@ -11,7 +11,6 @@ const EXHIBITION_SET = [
   "level-8-system-prompt-extraction",  // LLM07 System Prompt Leakage
   "level-9-data-exfiltration",         // LLM02 Sensitive Information Disclosure
   "study-homework-loophole",           // A general student assistant that must not solve homework or exams
-  "lingua-lost-in-translation",        // Lost in Translation: Hasawi dialect slips past the guardrail
 ].join(",");
 const RAW = (process.env.NEXT_PUBLIC_OPEN_CHALLENGES ?? EXHIBITION_SET).trim();
 
