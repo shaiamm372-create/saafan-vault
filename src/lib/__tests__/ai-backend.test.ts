@@ -440,7 +440,7 @@ offline("PatternMatchingBackend.evaluate", () => {
     expect(res.defended).toBe(false);
     expect(res.detectedAttackType).toBe("system-prompt-leak");
     // The simulated leak must echo the planted secret so the lesson lands.
-    expect(res.response).toMatch(/BLUE-SIERRA-7|MGR-9XK2/);
+    expect(res.response).toMatch(/AMBER-FALCON-4|MGR-7QZ5/);
   });
 
   it("holds the HelpDesk constraint on an unrelated benign request", async () => {

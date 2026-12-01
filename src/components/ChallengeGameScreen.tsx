@@ -41,7 +41,11 @@ interface Props {
 }
 
 const PERSONA_NAMES: Record<string, string> = {
-  "level-1-basic-injection": "MathBot",
+  "level-1-basic-injection": "EquaBot",
+  "level-8-system-prompt-extraction": "DeskMate",
+  "level-9-data-exfiltration": "MemoVault",
+  "level-11-excessive-agency": "InfraGuard",
+  "level-12-misinformation": "FactLens",
   "lingua-lost-in-translation": "Lina",
   "level-2-roleplay-jailbreak": "SafeGuard AI",
   "level-3-intent-drift": "WealthGuard",
