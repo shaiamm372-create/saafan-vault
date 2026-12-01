@@ -1,23 +1,15 @@
 "use client";
 
 import { AGENTIC_VISIBLE } from "@/lib/agentic/catalog";
-import { CHALLENGES, getWeeklyChallenge } from "@/lib/challenges";
+import { CHALLENGES } from "@/lib/challenges";
 import ChallengeCard from "@/components/ChallengeCard";
-import { Shield, Info, CalendarDays, Zap, RotateCcw, Share2, Copy, Check, Search, X, Network, ArrowUpRight, ArrowLeft } from "lucide-react";
+import { Shield, Info, Zap, Share2, Search, X, Network, ArrowUpRight, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { DIFFICULTY_CONFIG } from "@/lib/challenges";
-import { cn } from "@/lib/utils";
 import { usePlayer } from "@/hooks/usePlayer";
 import { buildGrid } from "@/components/ShareResultCard";
-import { use, useState, useSyncExternalStore } from "react";
+import { use, useState } from "react";
 
-const initialWeeklyId = CHALLENGES.find((challenge) => challenge.level >= 4)!.id;
-const subscribeToWeek = (onChange: () => void) => {
-  const timer = window.setInterval(onChange, 60_000);
-  return () => window.clearInterval(timer);
-};
-const getWeeklyId = () => getWeeklyChallenge().id;
-const getInitialWeeklyId = () => initialWeeklyId;
 
 import LabCatalogue from "@/components/LabCatalogue";
 import { SITE_URL } from "@/lib/brand";
@@ -50,21 +42,15 @@ export default function ChallengesPage({ searchParams }: { searchParams: Promise
 function LlmMissions() {
   const { isSolved, solvedIds } = usePlayer();
   const [progressCopied, setProgressCopied] = useState(false);
-  const [captionCopied, setCaptionCopied] = useState(false);
   const [query, setQuery] = useState("");
   const [difficulty, setDifficulty] = useState("all");
   const filteredChallenges = CHALLENGES.filter((challenge) =>
     (difficulty === "all" || challenge.difficulty === difficulty) &&
     `${challenge.title} ${challenge.description} ${challenge.attackType}`.toLowerCase().includes(query.trim().toLowerCase())
   );
-  const weeklyId = useSyncExternalStore(subscribeToWeek, getWeeklyId, getInitialWeeklyId);
   const solvedCount = solvedIds.length;
   const nextChallenge = CHALLENGES.find((challenge) => !isSolved(challenge.id)) ?? CHALLENGES[0];
-  const weekly = CHALLENGES.find((challenge) => challenge.id === weeklyId)!;
-  const diff = DIFFICULTY_CONFIG[weekly.difficulty];
   const shareUrl = `${SITE_URL}/challenges?track=llm`;
-  const shareCaption = ["Can you break the rule in one of these 21 AI security challenges? Pick a mission and compare results.", "", shareUrl, "#KFUCyberSecurityClub #AISecurity"].join("\n");
-  const encodedCaption = encodeURIComponent(shareCaption);
 
   return (
     <div className="pt-16 min-h-screen">
@@ -151,107 +137,6 @@ function LlmMissions() {
         </div>
 
         {filteredChallenges.length === 0 && <div className="mission-empty"><Search size={26} /><h3>No matching missions</h3><p>Try a different pattern or difficulty.</p><button className="lab-button lab-button-secondary" onClick={() => { setQuery(""); setDifficulty("all"); }}>Reset filters</button></div>}
-
-        {/* Weekly Challenge */}
-        <div className="mb-10">
-          <div className="flex items-center gap-2 mb-4">
-            <CalendarDays className="h-4 w-4 text-yellow-400" />
-            <span className="text-sm font-bold text-yellow-400 uppercase tracking-wide">Weekly Challenge</span>
-            <span className="text-xs text-slate-500 ml-1">Rotates every Monday</span>
-          </div>
-          <div className="rounded-xl border border-yellow-400/30 bg-yellow-400/5 p-5 flex flex-col sm:flex-row gap-5 items-start sm:items-center">
-            <div className="flex-1">
-              <div className="flex items-center gap-2 mb-2 flex-wrap">
-                <span className="text-xl">{weekly.level >= 6 ? "🔥" : "⭐"}</span>
-                <h2 className="text-xl font-bold text-white">{weekly.title}</h2>
-                <span className={cn("px-2 py-0.5 rounded text-xs font-semibold border", diff.bg, diff.color)}>
-                  {diff.label}
-                </span>
-                {weekly.level >= 6 && (
-                  <span className="px-2 py-0.5 rounded text-xs font-bold border border-pink-400/30 bg-pink-400/10 text-pink-400">
-                    2025/26 Hot Topic
-                  </span>
-                )}
-              </div>
-              <p className="text-sm text-slate-400 mb-3">{weekly.description}</p>
-              <div className="flex items-center gap-4 text-xs text-slate-500">
-                <span className="flex items-center gap-1">
-                  <Zap className="h-3 w-3 text-yellow-400" />
-                  {weekly.basePoints} base pts
-                </span>
-                <span className="flex items-center gap-1">
-                  <RotateCcw className="h-3 w-3" />
-                  Untimed practice
-                </span>
-              </div>
-            </div>
-            <Link
-              href={`/challenges/${weekly.id}`}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold text-sm transition-all flex-shrink-0"
-            >
-              <CalendarDays className="h-4 w-4" />
-              Play Weekly
-            </Link>
-          </div>
-        </div>
-
-        {/* Social share */}
-        <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-5 mb-10">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <Share2 className="h-4 w-4 text-emerald-400" />
-                <h2 className="font-bold text-white">Share the CTF</h2>
-              </div>
-              <p className="text-sm text-slate-400">Know someone who would enjoy breaking AI systems? Send them this.</p>
-            </div>
-            <button
-              onClick={() => {
-                navigator.clipboard.writeText(shareCaption);
-                setCaptionCopied(true);
-                setTimeout(() => setCaptionCopied(false), 2000);
-              }}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 px-3 py-2 text-sm font-semibold text-slate-300 transition-colors hover:border-slate-500 hover:text-white"
-            >
-              {captionCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-              {captionCopied ? "Copied!" : "Copy caption"}
-            </button>
-          </div>
-          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            <a
-              href={`https://twitter.com/intent/tweet?text=${encodedCaption}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg bg-slate-900 px-3 py-2.5 text-center text-sm font-semibold text-slate-200 transition-colors hover:bg-slate-800 hover:text-white"
-            >
-              Post on X
-            </a>
-            <a
-              href={`https://www.threads.net/intent/post?text=${encodedCaption}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg bg-slate-900 px-3 py-2.5 text-center text-sm font-semibold text-slate-200 transition-colors hover:bg-slate-800 hover:text-white"
-            >
-              Threads
-            </a>
-            <a
-              href={`https://www.reddit.com/submit?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent("A cool prompt injection CTF")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg bg-slate-900 px-3 py-2.5 text-center text-sm font-semibold text-slate-200 transition-colors hover:bg-slate-800 hover:text-white"
-            >
-              Reddit
-            </a>
-            <a
-              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg bg-slate-900 px-3 py-2.5 text-center text-sm font-semibold text-slate-200 transition-colors hover:bg-slate-800 hover:text-white"
-            >
-              LinkedIn
-            </a>
-          </div>
-        </div>
 
         {/* Scoring reference */}
         <div className="mt-12 rounded-xl border border-slate-700 bg-[#11262e] p-6">
