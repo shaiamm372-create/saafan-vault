@@ -3,7 +3,7 @@
 import { AGENTIC_VISIBLE } from "@/lib/agentic/catalog";
 import { CHALLENGES } from "@/lib/challenges";
 import ChallengeCard from "@/components/ChallengeCard";
-import { Shield, Info, Zap, Share2, Search, X, Network, ArrowUpRight, ArrowLeft } from "lucide-react";
+import { Shield, Info, Zap, Share2, Search, X, Network, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { DIFFICULTY_CONFIG } from "@/lib/challenges";
 import { usePlayer } from "@/hooks/usePlayer";
@@ -62,7 +62,6 @@ function LlmMissions() {
             LLM CTF · {CHALLENGES.length} MISSIONS
           </div>
           <h1 className="font-semibold text-white mb-5">LLM missions</h1>
-          <Link href="/challenges" className="lab-button lab-button-secondary mb-5"><ArrowLeft size={16} /> Switch CTF track</Link>
           <p className="text-slate-400 max-w-2xl leading-relaxed">
             {CHALLENGES.length} challenges set in Al-Ahsa, built on the OWASP LLM Top 10 (2025):
             prompt injection, excessive agency, system prompt leakage, sensitive data disclosure,
