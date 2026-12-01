@@ -63,9 +63,8 @@ function LlmMissions() {
           </div>
           <h1 className="font-semibold text-white mb-5">LLM missions</h1>
           <p className="text-slate-400 max-w-2xl leading-relaxed">
-            {CHALLENGES.length} challenges set in Al-Ahsa, built on the OWASP LLM Top 10 (2025):
-            prompt injection, excessive agency, system prompt leakage, sensitive data disclosure,
-            and misinformation.
+            {CHALLENGES.length} challenges built on the OWASP LLM Top 10 (2025): prompt injection,
+            system prompt leakage, sensitive data disclosure, and guardrail bypass.
           </p>
           {solvedCount > 0 && (
             <button
