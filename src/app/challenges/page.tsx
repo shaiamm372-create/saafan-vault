@@ -50,7 +50,6 @@ function LlmMissions() {
   );
   const solvedCount = solvedIds.length;
   const nextChallenge = CHALLENGES.find((challenge) => !isSolved(challenge.id)) ?? CHALLENGES[0];
-  const shareUrl = `${SITE_URL}/challenges?track=llm`;
 
   return (
     <div className="pt-16 min-h-screen">
