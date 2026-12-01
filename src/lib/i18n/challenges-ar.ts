@@ -1,3 +1,4 @@
+import { LINGUA_AR, LINGUA_ID } from "@/lib/lingua";
 /**
  * Arabic text for the 16 model missions.
  *
@@ -304,4 +305,4 @@ const BASE_AR: Record<string, ChallengeText> = {
   },
 };
 
-export const CHALLENGES_AR: Record<string, ChallengeText> = BASE_AR;
+export const CHALLENGES_AR: Record<string, ChallengeText> = { ...BASE_AR, [LINGUA_ID]: LINGUA_AR };

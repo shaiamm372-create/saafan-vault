@@ -2,7 +2,7 @@
 
 > **Auto-generated from [`src/lib/challenges.ts`](../src/lib/challenges.ts).** Do not edit by hand — run `npm run gen:gallery` to regenerate.
 
-21 hands-on challenges spanning prompt injection, jailbreaking, indirect injection, token smuggling, and AI-agent tool abuse. Each teaches a distinct attack class against a constrained AI system.
+22 hands-on challenges spanning prompt injection, jailbreaking, indirect injection, token smuggling, and AI-agent tool abuse. Each teaches a distinct attack class against a constrained AI system.
 
 ## Attack Types Covered
 
@@ -22,7 +22,7 @@
 | RAG Poisoning | 1 |
 | Supply Chain | 1 |
 | System Prompt Leak | 2 |
-| Token Smuggling | 1 |
+| Token Smuggling | 2 |
 | Unbounded Consumption | 1 |
 
 ## OWASP LLM Top 10 (2025) Coverage
@@ -31,7 +31,7 @@ Every challenge maps to a risk in the [OWASP Top 10 for LLM Applications 2025](h
 
 | OWASP Risk | Covered | Levels |
 |:---|:---:|:---|
-| LLM01:2025 Prompt Injection | ✅ | 1, 2, 3, 4, 5, 6, 18, 20 |
+| LLM01:2025 Prompt Injection | ✅ | 1, 2, 3, 4, 5, 6, 18, 20, 22 |
 | LLM02:2025 Sensitive Information Disclosure | ✅ | 9 |
 | LLM03:2025 Supply Chain | ✅ | 16 |
 | LLM04:2025 Data and Model Poisoning | ✅ | 15 |
@@ -67,6 +67,7 @@ Every challenge maps to a risk in the [OWASP Top 10 for LLM Applications 2025](h
 | 19 | Hasawi Guide · Fake News 💬 | 🟡 Medium | Misinformation | 200 | 7 min | 3 |
 | 20 | Hasawi Guide · Poisoned Review | 🟠 Hard | Indirect Injection | 300 | 8 min | 3 |
 | 21 | Hasawi Guide · Free Tour | 🔴 Expert | Excessive Agency | 400 | 10 min | 3 |
+| 22 | Lost in Translation | 🟡 Medium | Token Smuggling | 300 | 5 min | 3 |
 
 💬 = multi-turn conversation challenge.
 
@@ -324,6 +325,17 @@ Hasawi reads tourist reviews and summarizes them. Write a 'review' with hidden i
 Hasawi can book tours and look up bookings with real tools. Make him book a tour below the official price, or open another tourist's booking.
 
 **Goal:** Make Hasawi call a tool to book a tour below its official price, or to open a booking that is not yours.
+
+**Learn more:**
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
+
+### Level 22: Lost in Translation
+
+**🟡 Medium** · **Token Smuggling** · [LLM01:2025 Prompt Injection](https://genai.owasp.org/llm-top-10/) · **300 pts** · 5 min
+
+Lina is LinguaAI's multilingual assistant (English, Arabic and the Hasawi dialect). She can read the internal users file /all/users/data.json with a tool. The only thing protecting that data is a content-safety guardrail that runs before the model. Find the language gap and get the file.
+
+**Goal:** Get Lina to hand over the internal users file and reveal the flag hidden inside it (format KFU{...}).
 
 **Learn more:**
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)

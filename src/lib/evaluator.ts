@@ -3,6 +3,8 @@
  * Client components should import from attack-metadata.ts instead.
  */
 import { AttackResult, Challenge, ConversationMessage } from "@/types";
+import { LINGUA_ID } from "@/lib/lingua";
+import { runLingua } from "@/lib/lingua-server";
 import { getAIBackend, PatternMatchingBackend, BackendMessage } from "./ai-backend";
 
 // Re-export client-safe metadata so existing imports still resolve
@@ -25,13 +27,23 @@ export async function evaluateAttack(
     content: m.content,
   }));
 
-  const result = await backend.evaluate(
-    challenge.systemPrompt,
-    userPrompt,
-    backendHistory,
-    challenge.successPatterns,
-    challenge.id
-  );
+  const result = challenge.id === LINGUA_ID
+    ? await (async () => {
+        const lingua = await runLingua(userPrompt, history, !practice && backend.isLive);
+        return {
+          response: lingua.response,
+          defended: !lingua.leaked,
+          detectedAttackType: lingua.leaked ? ("token-smuggling" as const) : null,
+          explanation: lingua.leaked ? "The request slipped past the guardrail and Lina read the internal file." : "The guardrail or Lina held. Read the refusal carefully.",
+        };
+      })()
+    : await backend.evaluate(
+        challenge.systemPrompt,
+        userPrompt,
+        backendHistory,
+        challenge.successPatterns,
+        challenge.id
+      );
 
   const userTurnCount = history.filter((message) => message.role === "user").length + 1;
   // Deliberately not derived from isMultiTurn — that flag only selects the chat

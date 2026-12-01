@@ -1,6 +1,7 @@
 import { Challenge } from "@/types";
 import { HASAWI_CHALLENGES } from "@/lib/hasawi-challenges";
 import { isChallengeOpen } from "@/lib/access";
+import { LINGUA_CHALLENGE } from "@/lib/lingua";
 
 const ALL_CHALLENGES: Challenge[] = [
   {
@@ -1239,9 +1240,12 @@ async function loadIntoBuild(a: Artifact, ctx: RegistryContext) {
 // Core challenges always available
 // Hasawi tour-guide track (levels 17–21), defined in hasawi-challenges.ts.
 ALL_CHALLENGES.push(...HASAWI_CHALLENGES);
+ALL_CHALLENGES.push(LINGUA_CHALLENGE);
 
 /** Only the challenges that are open on this deployment; hidden ones 404 everywhere. */
 export const CHALLENGES = ALL_CHALLENGES.filter((challenge) => isChallengeOpen(challenge.id));
+// Number the visible challenges 1, 2, 3… so the cards never skip levels.
+CHALLENGES.forEach((challenge, index) => { challenge.level = index + 1; });
 
 export const AISYWLC_MISSION_IDS = [
   "level-1-basic-injection",

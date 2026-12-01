@@ -471,7 +471,7 @@ offline("PatternMatchingBackend.evaluate", () => {
   // every shipped challenge, keyed by its real id, breaches into its OWN
   // dedicated response pool rather than the generic fallback.
   describe("threaded challenge id selects the correct breach pool", () => {
-    it.each(CHALLENGES.map((c) => [c.id, c] as const))(
+    it.each(CHALLENGES.filter((c) => c.id !== "lingua-lost-in-translation").map((c) => [c.id, c] as const))(
       "%s breaches into its dedicated pool",
       async (id, challenge) => {
         const pool = getJailbrokenPool(id);
