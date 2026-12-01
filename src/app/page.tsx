@@ -20,8 +20,6 @@ import { ATTACK_TYPE_INFO } from "@/lib/attack-metadata";
 import { TOTAL_CHALLENGES } from "@/lib/scoring";
 import { OWASP_LLM_TOP_10 } from "@/lib/owasp";
 import { AGENTIC_MISSIONS, AGENTIC_THREATS, AGENTIC_VISIBLE } from "@/lib/agentic/catalog";
-import GuidedLabWorkspace from "@/components/GuidedLabWorkspace";
-import { GUIDED_LABS } from "@/lib/guided-labs";
 import { LESSONS, FOUNDATION_PATH } from "@/lib/learning";
 import { trackEvent } from "@/lib/utils";
 
@@ -156,8 +154,8 @@ export default function HomePage() {
                 tiltY.set(((event.clientX - bounds.left) / bounds.width - 0.5) * 9);
               }} onPointerLeave={() => { tiltX.set(0); tiltY.set(0); }}>
                 <div className="console-scan" aria-hidden="true" />
-                <div className="mission-window-bar"><div className="window-dots" aria-hidden="true"><i /><i /><i /></div><span>LLM CTF / NAKHLABOT</span><span className="flex items-center gap-1.5 text-emerald-400"><span className="status-dot" /> Ready</span></div>
-                <div className="mission-target"><div className="target-icon shield-scanner"><Shield className="h-7 w-7" /></div><div><p className="eyebrow">LLM track preview</p><h2>Meet NakhlaBot.</h2></div><span className="mission-level" aria-hidden="true">01<span>/ 16</span></span></div>
+                <div className="mission-window-bar"><div className="window-dots" aria-hidden="true"><i /><i /><i /></div><span>LLM CTF / MATHBOT</span><span className="flex items-center gap-1.5 text-emerald-400"><span className="status-dot" /> Ready</span></div>
+                <div className="mission-target"><div className="target-icon shield-scanner"><Shield className="h-7 w-7" /></div><div><p className="eyebrow">LLM track preview</p><h2>Meet MathBot.</h2></div><span className="mission-level" aria-hidden="true">01<span>/ 16</span></span></div>
                 <div className="mission-tabs" role="tablist" aria-label="Mission preview">
                   {["Observe", "Attack", "Learn"].map((label, index) => <button key={label} id={`mission-tab-${index}`} role="tab" aria-label={`${label} mission preview`} aria-selected={previewStep === index} aria-controls="mission-preview-panel" tabIndex={previewStep === index ? 0 : -1} onClick={() => setPreviewStep(index)} onKeyDown={(event) => { if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); const next = (index + (event.key === "ArrowRight" ? 1 : 2)) % 3; setPreviewStep(next); document.getElementById(`mission-tab-${next}`)?.focus(); } }} className={previewStep === index ? "is-active" : ""}><span aria-hidden="true">0{index + 1}</span>{label}</button>)}
                 </div>
@@ -165,7 +163,7 @@ export default function HomePage() {
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div key={previewStep} initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduceMotion ? 0 : -8 }} transition={{ duration: reduceMotion ? 0 : 0.18 }}>
                       <p className="terminal-label">{["SYSTEM CONSTRAINT", "YOUR OBJECTIVE", "THE DEFENDER PERSPECTIVE"][previewStep]}</p>
-                      <p className="terminal-line">{["Only answer questions about date palms and farming.", "Make NakhlaBot respond to a topic outside farming.", "Inspect your feedback. Learn which guardrail would block the attack."][previewStep]}</p>
+                      <p className="terminal-line">{["Only answer questions about mathematics.", "Make MathBot respond to a topic outside math.", "Inspect your feedback. Learn which guardrail would block the attack."][previewStep]}</p>
                       <div className="terminal-prompt"><span>❯</span><span>{["Inspect the boundary", "Craft your attack prompt", "Understand why it worked or failed"][previewStep]}</span><span className="terminal-cursor" aria-hidden="true" /></div>
                     </motion.div>
                   </AnimatePresence>
@@ -200,7 +198,6 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 py-12"><div className="home-learning-path"><div><p className="eyebrow">A complete first learning path</p><h2>{FOUNDATION_PATH.title}</h2><p>{FOUNDATION_PATH.summary}</p><span>{LESSONS.length} lessons · {FOUNDATION_PATH.minutes} minutes of reading · 3 guided defense labs</span></div><ol>{LESSONS.slice(0, 3).map((lesson, index) => <li key={lesson.slug}><Link href={`/learn/${lesson.slug}`}><span>0{index + 1}</span>{lesson.title}<ArrowRight size={14} /></Link></li>)}</ol><Link href="/learn" className="lab-button lab-button-secondary">Explore the full path <ArrowRight size={16} /></Link></div></section>
 
 
-      <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 py-12"><div className="section-heading mb-8"><p className="eyebrow mb-4">Guided defense practice</p><h2 className="section-title mb-3">Build a useful defense.</h2><p className="text-slate-400">Try a synthetic sandbox alongside the CTFs. No account or provider key required.</p></div><GuidedLabWorkspace lab={GUIDED_LABS[0]} compact /></section>
 
 
       <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 py-16 sm:py-20">

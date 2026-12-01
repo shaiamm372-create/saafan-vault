@@ -25,6 +25,8 @@ import { SITE_URL } from "@/lib/brand";
 export default function ChallengesPage({ searchParams }: { searchParams: Promise<{ track?: string | string[]; view?: string | string[] }> }) {
   const { track, view } = use(searchParams);
   if (track === "llm") return <LlmMissions />;
+  // Only the five exhibition challenges are left: go straight to them.
+  if (!AGENTIC_VISIBLE) return <LlmMissions />;
   if (view === "labs") return <LabCatalogue />;
   return <div className="pt-28 pb-24 min-h-screen"><div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
     <header className="mb-10 sm:mb-14"><p className="eyebrow mb-5"><Shield size={15} /> AI security / mission control</p><h1 className="font-semibold text-white">Choose your <span className="text-emerald-400">CTF.</span></h1><p className="mt-5 max-w-2xl text-slate-400 leading-7">Two tracks. Different trust boundaries. Pick the system you want to challenge.</p></header>
@@ -42,7 +44,6 @@ export default function ChallengesPage({ searchParams }: { searchParams: Promise
         <div className="ctf-track-footer"><span>30 missions · OWASP Agentic 2026</span><strong>Explore Agentic CTF <ArrowUpRight size={18} /></strong></div>
       </Link>}
     </div>
-    <div className="mt-8 flex flex-wrap gap-3"><Link href="/challenges?view=labs" className="lab-button lab-button-primary">All labs & guided defenses</Link></div>
   </div></div>;
 }
 

@@ -17,7 +17,6 @@ export default function Footer() {
             <Link href="/learn">Learning path</Link>
             <Link href="/challenges?track=llm">LLM CTF</Link>
             {AGENTIC_VISIBLE && <Link href="/agentic">Agentic CTF</Link>}
-            <Link href="/challenges?view=labs">All labs & guided defenses</Link>
             <Link href="/research">Research</Link>
           </nav>
         </div>
