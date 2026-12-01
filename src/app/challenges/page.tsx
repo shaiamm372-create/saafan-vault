@@ -3,16 +3,14 @@
 import { AGENTIC_VISIBLE } from "@/lib/agentic/catalog";
 import { CHALLENGES } from "@/lib/challenges";
 import ChallengeCard from "@/components/ChallengeCard";
-import { Shield, Info, Zap, Share2, Search, X, Network, ArrowUpRight } from "lucide-react";
+import { Shield, Info, Zap, Search, X, Network, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { DIFFICULTY_CONFIG } from "@/lib/challenges";
 import { usePlayer } from "@/hooks/usePlayer";
-import { buildGrid } from "@/components/ShareResultCard";
 import { use, useState } from "react";
 
 
 import LabCatalogue from "@/components/LabCatalogue";
-import { SITE_URL } from "@/lib/brand";
 
 export default function ChallengesPage({ searchParams }: { searchParams: Promise<{ track?: string | string[]; view?: string | string[] }> }) {
   const { track, view } = use(searchParams);
@@ -41,7 +39,6 @@ export default function ChallengesPage({ searchParams }: { searchParams: Promise
 
 function LlmMissions() {
   const { isSolved, solvedIds } = usePlayer();
-  const [progressCopied, setProgressCopied] = useState(false);
   const [query, setQuery] = useState("");
   const [difficulty, setDifficulty] = useState("all");
   const filteredChallenges = CHALLENGES.filter((challenge) =>
@@ -66,26 +63,6 @@ function LlmMissions() {
             {CHALLENGES.length} challenges built on the OWASP LLM Top 10 (2025): prompt injection,
             system prompt leakage, sensitive data disclosure, and guardrail bypass.
           </p>
-          {solvedCount > 0 && (
-            <button
-              onClick={() => {
-                const text = [
-                  `${buildGrid(solvedIds)} ${solvedCount}/${CHALLENGES.length}`,
-                  "Device-local learning progress. Execution provenance may be unknown.",
-                  "",
-                  `Explore the labs: ${SITE_URL}/challenges`,
-                  "#KFUCyberSecurityClub #AISecurity",
-                ].join("\n");
-                navigator.clipboard.writeText(text);
-                setProgressCopied(true);
-                setTimeout(() => setProgressCopied(false), 2000);
-              }}
-              className="mt-4 flex items-center gap-2 px-4 py-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 text-sm font-semibold transition-colors"
-            >
-              <Share2 className="h-4 w-4" />
-              {progressCopied ? "Copied!" : `Share Progress (${solvedCount}/${CHALLENGES.length})`}
-            </button>
-          )}
         </div>
 
         <div className="mission-progress-banner mb-10 grid gap-5 border border-emerald-500/25 bg-[#0d1f26] p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
