@@ -88,7 +88,7 @@ export default function HomePage() {
   const rotateY = useSpring(tiltY, { stiffness: 120, damping: 22 });
   const lightX = useMotionValue(65);
   const lightY = useMotionValue(35);
-  const spotlight = useMotionTemplate`radial-gradient(500px circle at ${lightX}% ${lightY}%, rgba(47,179,189,0.09), transparent 75%)`;
+  const spotlight = useMotionTemplate`radial-gradient(500px circle at ${lightX}% ${lightY}%, rgba(69,168,168,0.09), transparent 75%)`;
   useEffect(() => {
     trackEvent("landing", "landing");
     if (localStorage.getItem("ctf_visited")) trackEvent("return_visit", "return_visit");
@@ -218,7 +218,7 @@ export default function HomePage() {
       {/* Recent activity — real solves only, hidden when there's none */}
       {live && live.recentActivity.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-          <div className="rounded-xl border border-slate-700 bg-[#11262e] p-5">
+          <div className="rounded-xl border border-slate-700 bg-[#0f2240] p-5">
             <div className="flex items-center gap-2 mb-4">
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-sm font-bold text-emerald-400">Recent LLM Activity</span>

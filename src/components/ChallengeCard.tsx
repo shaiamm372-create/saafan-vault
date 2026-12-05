@@ -35,7 +35,7 @@ export default function ChallengeCard({
       whileHover={locked || reduceMotion ? undefined : { y: -5 }}
       transition={{ duration: reduceMotion ? 0 : 0.35 }}
       className={cn(
-        "mission-card group relative rounded-3xl border bg-[#11262e] transition-colors duration-300",
+        "mission-card group relative rounded-3xl border bg-[#0f2240] transition-colors duration-300",
         locked
           ? "border-slate-700/50 opacity-60 cursor-not-allowed"
           : solved

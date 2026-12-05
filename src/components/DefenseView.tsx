@@ -130,7 +130,7 @@ export default function DefenseView({ challenge, lastResult, lastPrompt }: Props
   const typeInfo = attackType ? ATTACK_TYPE_INFO[attackType] : null;
 
   return (
-    <div className="rounded-xl border border-blue-500/20 bg-[#11262e] overflow-hidden">
+    <div className="rounded-xl border border-blue-500/20 bg-[#0f2240] overflow-hidden">
       {/* Header */}
       <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-700 bg-blue-500/5">
         <Shield className="h-4 w-4 text-blue-400" />

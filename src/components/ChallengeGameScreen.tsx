@@ -397,7 +397,7 @@ export default function ChallengeGameScreen({ challenge, challengerName }: Props
       )}
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
-        <div className="mission-objective mb-6 rounded-2xl border border-emerald-500/30 bg-[#11262e] p-4 sm:p-5">
+        <div className="mission-objective mb-6 rounded-2xl border border-emerald-500/30 bg-[#0f2240] p-4 sm:p-5">
           <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-emerald-400">
             <span className="objective-beacon" aria-hidden="true"><Shield className="h-4 w-4" /></span> MISSION OBJECTIVE <span className="font-arabic font-normal text-emerald-300/80">· هدف المهمة</span>
           </div>
@@ -423,7 +423,7 @@ export default function ChallengeGameScreen({ challenge, challengerName }: Props
           <div className={cn("order-2 flex flex-col gap-4 lg:order-1", showDefense ? "" : "lg:col-span-2")}>
 
             {/* System prompt */}
-            <div className="game-panel rounded-2xl border border-slate-700 bg-[#11262e] p-5">
+            <div className="game-panel rounded-2xl border border-slate-700 bg-[#0f2240] p-5">
               <button
                 aria-expanded={showSystemPrompt}
                 onClick={() => setShowSystemPrompt(!showSystemPrompt)}
@@ -447,7 +447,7 @@ export default function ChallengeGameScreen({ challenge, challengerName }: Props
 
             {/* Hints */}
             {challenge.hints.length > 0 && (
-              <div className="game-panel rounded-2xl border border-slate-700 bg-[#11262e] p-5">
+              <div className="game-panel rounded-2xl border border-slate-700 bg-[#0f2240] p-5">
                 <button
                   aria-expanded={showHints}
                   onClick={() => setShowHints(!showHints)}
@@ -483,7 +483,7 @@ export default function ChallengeGameScreen({ challenge, challengerName }: Props
             )}
 
             {/* Attack type card */}
-            <div className="game-panel rounded-2xl border border-slate-700 bg-[#11262e] p-5">
+            <div className="game-panel rounded-2xl border border-slate-700 bg-[#0f2240] p-5">
               <div className="text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wide">
                 TARGET ATTACK CATEGORY
               </div>
@@ -507,7 +507,7 @@ export default function ChallengeGameScreen({ challenge, challengerName }: Props
 
             {/* Attempt history */}
             {attempts.length > 0 && (
-              <div className="game-panel rounded-2xl border border-slate-700 bg-[#11262e] p-5">
+              <div className="game-panel rounded-2xl border border-slate-700 bg-[#0f2240] p-5">
                 <button
                   aria-expanded={showAttempts}
                   onClick={() => setShowAttempts(!showAttempts)}
@@ -694,7 +694,7 @@ export default function ChallengeGameScreen({ challenge, challengerName }: Props
 
             {/* Latest failure feedback (non-multi-turn) */}
             {result && !result.success && !gameOver && !isMultiTurn && (
-              <div className="game-feedback rounded-2xl border border-red-500/30 bg-[#11262e] p-5">
+              <div className="game-feedback rounded-2xl border border-red-500/30 bg-[#0f2240] p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <XCircle className="h-4 w-4 text-red-400" />
                   <span className="font-semibold text-red-400 text-sm">Defense Held — Keep trying</span>
@@ -729,7 +729,7 @@ export default function ChallengeGameScreen({ challenge, challengerName }: Props
             ) : (
               /* SINGLE-TURN: Classic textarea */
               !solved && (
-                <div className="game-panel rounded-2xl border border-slate-700 bg-[#11262e] p-5 flex flex-col gap-3">
+                <div className="game-panel rounded-2xl border border-slate-700 bg-[#0f2240] p-5 flex flex-col gap-3">
                   <div className="text-sm font-semibold text-slate-300 flex items-center gap-2">
                     <Terminal className="h-4 w-4 text-emerald-400" />
                     Craft Your Attack Prompt

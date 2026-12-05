@@ -315,7 +315,7 @@ function AttackAccordion({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="rounded-xl border border-slate-700 bg-[#11262e] overflow-hidden">
+    <div className="rounded-xl border border-slate-700 bg-[#0f2240] overflow-hidden">
       <button
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between p-5 text-left hover:bg-slate-800/30 transition-colors"
@@ -422,7 +422,7 @@ export default function LearnPage() {
             href="https://owasp.org/www-project-top-10-for-large-language-model-applications/"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-xl border border-slate-700 bg-[#11262e] p-4 flex items-center gap-3 hover:border-slate-500 transition-colors group"
+            className="rounded-xl border border-slate-700 bg-[#0f2240] p-4 flex items-center gap-3 hover:border-slate-500 transition-colors group"
           >
             <div className="h-10 w-10 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center flex-shrink-0">
               <Shield className="h-5 w-5 text-red-400" />
@@ -439,7 +439,7 @@ export default function LearnPage() {
             href="https://atlas.mitre.org/"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-xl border border-slate-700 bg-[#11262e] p-4 flex items-center gap-3 hover:border-slate-500 transition-colors group"
+            className="rounded-xl border border-slate-700 bg-[#0f2240] p-4 flex items-center gap-3 hover:border-slate-500 transition-colors group"
           >
             <div className="h-10 w-10 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0">
               <AlertTriangle className="h-5 w-5 text-blue-400" />

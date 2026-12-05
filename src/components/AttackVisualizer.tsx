@@ -63,7 +63,7 @@ export default function AttackVisualizer({ prompt, className }: Props) {
   const detectedTypes = [...new Set(spans.map((s) => s.type))];
 
   return (
-    <div className={cn("rounded-xl border border-slate-700 bg-[#11262e] p-4", className)}>
+    <div className={cn("rounded-xl border border-slate-700 bg-[#0f2240] p-4", className)}>
       <div className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-3 flex items-center gap-2">
         <span>⚡</span> Attack Pattern Visualizer
         {spans.length === 0 && (

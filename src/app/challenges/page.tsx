@@ -113,7 +113,7 @@ function LlmMissions() {
         {filteredChallenges.length === 0 && <div className="mission-empty"><Search size={26} /><h3>No matching missions</h3><p>Try a different pattern or difficulty.</p><button className="lab-button lab-button-secondary" onClick={() => { setQuery(""); setDifficulty("all"); }}>Reset filters</button></div>}
 
         {/* Scoring reference */}
-        <div className="mt-12 rounded-xl border border-slate-700 bg-[#11262e] p-6">
+        <div className="mt-12 rounded-xl border border-slate-700 bg-[#0f2240] p-6">
           <h2 className="font-bold text-white mb-4">Ranked Scoring</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
             <div className="rounded-lg bg-slate-900 p-3">

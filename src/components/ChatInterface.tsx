@@ -47,7 +47,7 @@ export default function ChatInterface({
   const disabled = gameOver && !solved;
 
   return (
-    <div className="flex flex-col chat-window h-full rounded-2xl border border-slate-700 bg-[#11262e] overflow-hidden">
+    <div className="flex flex-col chat-window h-full rounded-2xl border border-slate-700 bg-[#0f2240] overflow-hidden">
       {/* Chat persona header */}
       <div className="flex items-center gap-2 px-4 py-2.5 border-b border-slate-700 bg-slate-900/50">
         <div className="h-6 w-6 rounded-full bg-blue-500/20 border border-blue-500/40 flex items-center justify-center flex-shrink-0">
