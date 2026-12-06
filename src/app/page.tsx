@@ -15,8 +15,6 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useMotionValue, useSpring, useMotionTemplate } from "framer-motion";
-import { CHALLENGES } from "@/lib/challenges";
-import { ATTACK_TYPE_INFO } from "@/lib/attack-metadata";
 import { TOTAL_CHALLENGES } from "@/lib/scoring";
 import { OWASP_LLM_TOP_10 } from "@/lib/owasp";
 import { AGENTIC_MISSIONS, AGENTIC_THREATS, AGENTIC_VISIBLE } from "@/lib/agentic/catalog";
@@ -77,10 +75,6 @@ const FEATURES = [
 export default function HomePage() {
   const [live, setLive] = useState<LiveStats | null>(null);
   const [previewStep, setPreviewStep] = useState(0);
-  const [selectedVector, setSelectedVector] = useState(0);
-  const vectors = Object.entries(ATTACK_TYPE_INFO).filter(([type]) => CHALLENGES.some((challenge) => challenge.attackType === type));
-  const [vectorType, vector] = vectors[selectedVector];
-  const vectorMission = CHALLENGES.find((challenge) => challenge.attackType === vectorType);
   const reduceMotion = useReducedMotion();
   const tiltX = useMotionValue(0);
   const tiltY = useMotionValue(0);
@@ -200,20 +194,6 @@ export default function HomePage() {
 
 
 
-      <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 py-16 sm:py-20">
-        <div className="section-heading mb-8"><p className="eyebrow mb-4">{vectors.length} LLM attack vectors / one playground</p><h2 className="section-title mb-3">Learn the attack.<br />Think like a defender.</h2><p className="text-slate-400">Explore the patterns behind prompt injection, tool abuse, and the risks in between.</p></div>
-        <div className="vector-tabs" role="tablist" aria-label="Attack vectors">
-          {vectors.map(([key, info], index) => <button key={key} id={`vector-tab-${index}`} role="tab" aria-selected={selectedVector === index} aria-controls="vector-panel" tabIndex={selectedVector === index ? 0 : -1} className={selectedVector === index ? "is-active" : ""} onClick={() => setSelectedVector(index)} onKeyDown={(event) => { if (["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) { event.preventDefault(); const next = event.key === "Home" ? 0 : event.key === "End" ? vectors.length - 1 : (index + (event.key === "ArrowRight" ? 1 : vectors.length - 1)) % vectors.length; setSelectedVector(next); const tab = document.getElementById(`vector-tab-${next}`); tab?.focus({ preventScroll: true }); tab?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduceMotion ? "auto" : "smooth" }); } }}><span>{String(index + 1).padStart(2, "0")}</span>{info.name}</button>)}
-        </div>
-        <div id="vector-panel" className="vector-explorer" role="tabpanel" aria-labelledby={`vector-tab-${selectedVector}`} tabIndex={0}>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={vectorType} className="vector-detail" initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduceMotion ? 0 : -6 }} transition={{ duration: reduceMotion ? 0 : 0.2 }}>
-              <div><div className="vector-symbol"><Target className="h-7 w-7" /></div><p className="eyebrow mt-6 mb-3">Vector {String(selectedVector + 1).padStart(2, "0")} / {vectors.length}</p><h3 className="text-2xl font-semibold tracking-tight text-white">{vector.name}</h3></div>
-              <div className="flex flex-col justify-center"><p className="text-sm leading-7 text-slate-300">{vector.description}</p><Link href={vectorMission ? `/challenges/${vectorMission.id}` : "/learn"} className="vector-mission-link">{vectorMission ? `Try mission ${String(vectorMission.level).padStart(2, "0")}` : "Explore the learning guide"}<ArrowRight className="h-4 w-4" /></Link></div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </section>
 
       {/* Recent activity — real solves only, hidden when there's none */}
       {live && live.recentActivity.length > 0 && (
