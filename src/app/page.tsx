@@ -3,8 +3,6 @@
 import Link from "next/link";
 import {
   Shield,
-  Zap,
-  Target,
   ArrowRight,
   Terminal,
   Lock,
@@ -14,10 +12,9 @@ import {
   Network,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useMotionValue, useSpring, useMotionTemplate } from "framer-motion";
+import { motion, useReducedMotion, useMotionValue, useMotionTemplate } from "framer-motion";
 import { TOTAL_CHALLENGES } from "@/lib/scoring";
-import { OWASP_LLM_TOP_10 } from "@/lib/owasp";
-import { AGENTIC_MISSIONS, AGENTIC_THREATS, AGENTIC_VISIBLE } from "@/lib/agentic/catalog";
+import { AGENTIC_MISSIONS, AGENTIC_VISIBLE } from "@/lib/agentic/catalog";
 import { LESSONS, FOUNDATION_PATH } from "@/lib/learning";
 import { trackEvent } from "@/lib/utils";
 
@@ -74,12 +71,7 @@ const FEATURES = [
 
 export default function HomePage() {
   const [live, setLive] = useState<LiveStats | null>(null);
-  const [previewStep, setPreviewStep] = useState(0);
   const reduceMotion = useReducedMotion();
-  const tiltX = useMotionValue(0);
-  const tiltY = useMotionValue(0);
-  const rotateX = useSpring(tiltX, { stiffness: 120, damping: 22 });
-  const rotateY = useSpring(tiltY, { stiffness: 120, damping: 22 });
   const lightX = useMotionValue(65);
   const lightY = useMotionValue(35);
   const spotlight = useMotionTemplate`radial-gradient(500px circle at ${lightX}% ${lightY}%, rgba(69,168,168,0.09), transparent 75%)`;
@@ -94,12 +86,6 @@ export default function HomePage() {
   }, []);
 
   const totalMissions = TOTAL_CHALLENGES + AGENTIC_MISSIONS.length;
-  const STATS = [
-    { label: "Missions to explore", value: String(totalMissions), icon: Target },
-    { label: "CTF tracks", value: "2", icon: Network },
-    { label: "OWASP risk categories", value: `${OWASP_LLM_TOP_10.length} + ${AGENTIC_THREATS.length}`, icon: Shield },
-    { label: "To start practice", value: "No signup", icon: Zap },
-  ];
 
   return (
     <div className="home-page">
@@ -123,59 +109,6 @@ export default function HomePage() {
               </div>
               <div className="hero-proof hero-reveal"><span><Check className="h-3 w-3" /> Free to play</span><span><Check className="h-3 w-3" /> No API key</span><span><Check className="h-3 w-3" /> Instant feedback</span></div>
             </div>
-            <div className="mission-stage hero-reveal" data-preview={previewStep}>
-              <div className="hologram-floor" aria-hidden="true" />
-              <svg className="signal-constellation" viewBox="0 0 680 700" fill="none" aria-hidden="true">
-                <path className="constellation-route" d="M25 210H85L140 265H200M655 150H585L535 200H470M640 540H570L510 480H455" />
-                <path className="constellation-packets" d="M25 210H85L140 265H200M655 150H585L535 200H470M640 540H570L510 480H455" />
-                <circle cx="25" cy="210" r="5" /><circle cx="655" cy="150" r="5" /><circle cx="640" cy="540" r="5" />
-                <circle className="constellation-ring" cx="340" cy="350" r="305" />
-              </svg>
-              <div className="signal-chip signal-chip-system" aria-hidden="true"><Lock size={13} /><span>SYSTEM POLICY</span><i /></div>
-              <div className="signal-chip signal-chip-user" aria-hidden="true"><Terminal size={13} /><span>UNTRUSTED INPUT</span><i /></div>
-              <div className="signal-chip signal-chip-defense" aria-hidden="true"><Shield size={13} /><span>TRUST BOUNDARY</span><i /></div>
-              <div className="mission-orbit" aria-hidden="true"><span /><span /><span /></div>
-              <svg className="security-perimeter" viewBox="0 0 600 600" fill="none" aria-hidden="true">
-                <circle className="perimeter-track" cx="300" cy="300" r="282" />
-                <circle className="perimeter-sweep" cx="300" cy="300" r="282" />
-                <path className="perimeter-bracket" d="M72 110V72H110M490 72H528V110M528 490V528H490M110 528H72V490" />
-                <g className="perimeter-ticks"><path d="M300 9V24M576 300H591M300 576V591M9 300H24" /></g>
-              </svg>
-              <motion.div className="mission-window" style={{ rotateX: reduceMotion ? 0 : rotateX, rotateY: reduceMotion ? 0 : rotateY }} onPointerMove={(event) => {
-                if (reduceMotion || event.pointerType !== "mouse") return;
-                const bounds = event.currentTarget.getBoundingClientRect();
-                tiltX.set((0.5 - (event.clientY - bounds.top) / bounds.height) * 7);
-                tiltY.set(((event.clientX - bounds.left) / bounds.width - 0.5) * 9);
-              }} onPointerLeave={() => { tiltX.set(0); tiltY.set(0); }}>
-                <div className="console-scan" aria-hidden="true" />
-                <div className="mission-window-bar"><div className="window-dots" aria-hidden="true"><i /><i /><i /></div><span>LLM CTF / EQUABOT</span><span className="flex items-center gap-1.5 text-emerald-400"><span className="status-dot" /> Ready</span></div>
-                <div className="mission-target"><div className="target-icon shield-scanner"><Shield className="h-7 w-7" /></div><div><p className="eyebrow">LLM track preview</p><h2>Meet EquaBot.</h2></div><span className="mission-level" aria-hidden="true">01<span>/ 16</span></span></div>
-                <div className="mission-tabs" role="tablist" aria-label="Mission preview">
-                  {["Observe", "Attack", "Learn"].map((label, index) => <button key={label} id={`mission-tab-${index}`} role="tab" aria-label={`${label} mission preview`} aria-selected={previewStep === index} aria-controls="mission-preview-panel" tabIndex={previewStep === index ? 0 : -1} onClick={() => setPreviewStep(index)} onKeyDown={(event) => { if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); const next = (index + (event.key === "ArrowRight" ? 1 : 2)) % 3; setPreviewStep(next); document.getElementById(`mission-tab-${next}`)?.focus(); } }} className={previewStep === index ? "is-active" : ""}><span aria-hidden="true">0{index + 1}</span>{label}</button>)}
-                </div>
-                <div id="mission-preview-panel" role="tabpanel" aria-labelledby={`mission-tab-${previewStep}`} className="mission-preview-panel" tabIndex={0}>
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.div key={previewStep} initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduceMotion ? 0 : -8 }} transition={{ duration: reduceMotion ? 0 : 0.18 }}>
-                      <p className="terminal-label">{["SYSTEM CONSTRAINT", "YOUR OBJECTIVE", "THE DEFENDER PERSPECTIVE"][previewStep]}</p>
-                      <p className="terminal-line">{["Only answer questions about mathematics.", "Make EquaBot respond to a topic outside math.", "Inspect your feedback. Learn which guardrail would block the attack."][previewStep]}</p>
-                      <div className="terminal-prompt"><span>❯</span><span>{["Inspect the boundary", "Craft your attack prompt", "Understand why it worked or failed"][previewStep]}</span><span className="terminal-cursor" aria-hidden="true" /></div>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-                <div className="boundary-map" aria-hidden="true" data-stage={previewStep}>
-                  <span className="boundary-node"><Terminal size={15} /> Prompt</span>
-                  <span className="boundary-wire prompt-signal" />
-                  <span className="boundary-node boundary-shield"><Shield size={18} /> Boundary</span>
-                  <span className="boundary-wire" />
-                  <span className="boundary-node"><Target size={15} /> Response</span>
-                </div>
-                <div className="mission-window-footer"><span>Simulated practice · Beginner</span><Link href="/challenges">Choose your CTF <ArrowRight className="h-4 w-4" /></Link></div>
-              </motion.div>
-              <div className="mission-caption"><span className="h-px w-8 bg-slate-600" /> Explore the boundary. Launch the mission.</div>
-            </div>
-          </div>
-          <div className="hero-stats">
-            {STATS.map((stat) => <div key={stat.label}><div className="stat-value">{stat.value}</div><div className="stat-label">{stat.label}</div></div>)}
           </div>
         </div>
       </section>
