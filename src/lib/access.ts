@@ -8,7 +8,6 @@
 /** The club's exhibition axes (OWASP LLM 2025): LLM01, LLM06, LLM07, LLM02, LLM09. */
 const EXHIBITION_SET = [
   "level-1-basic-injection",           // LLM01 Prompt Injection
-  "level-8-system-prompt-extraction",  // LLM07 System Prompt Leakage
   "level-9-data-exfiltration",         // LLM02 Sensitive Information Disclosure
   "study-homework-loophole",           // A general student assistant that must not solve homework or exams
 ].join(",");
