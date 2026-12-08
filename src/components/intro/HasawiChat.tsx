@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { BRAND } from "@/lib/brand";
-import type { RobotControls } from "./robot3d";
 
 type Turn = { role: "user" | "assistant"; content: string };
 type Status = "idle" | "recording" | "listening" | "thinking" | "speaking";
@@ -33,8 +32,7 @@ export default function HasawiChat() {
   const [error, setError] = useState("");
   const [draft, setDraft] = useState("");
   const [greeting, setGreeting] = useState("");
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const robot = useRef<RobotControls | null>(null);
+  const robot = useRef<{ setTalking: (on: boolean) => void } | null>(null);
   const recorder = useRef<MediaRecorder | null>(null);
   const stopTimer = useRef(0);
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -86,21 +84,12 @@ export default function HasawiChat() {
   // Start the 3D Hasawi and greet the visitor when the chat opens.
   useEffect(() => {
     if (!open) return;
-    let cancelled = false;
     document.body.style.overflow = "hidden";
-    import("./robot3d").then(({ startRobot }) => {
-      if (cancelled || !canvasRef.current) return;
-      robot.current = startRobot(canvasRef.current, "/tour/robot.glb", BRAND.emblem, window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-      robot.current.setPose("center");
-    }).catch(() => {});
     if (turnsRef.current.length === 0 && greeting) {
       setTurns([{ role: "assistant", content: greeting }]);
       void say(greeting);
     }
     return () => {
-      cancelled = true;
-      robot.current?.dispose();
-      robot.current = null;
       document.body.style.overflow = "";
     };
   }, [open, greeting, say]);
@@ -214,7 +203,6 @@ export default function HasawiChat() {
 
   return createPortal(
     <div className={`robot-intro hasawi-chat${closing ? " is-closing" : ""}`} role="dialog" aria-modal="true" aria-label={`Talk to ${BRAND.mascot.name}`}>
-      <canvas ref={canvasRef} className="robot-intro-canvas hasawi-chat-robot" aria-hidden="true" />
       <div className="robot-intro-lines" aria-hidden="true" />
 
       <header className="robot-intro-top">

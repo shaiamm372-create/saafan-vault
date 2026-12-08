@@ -81,7 +81,7 @@ export default function ShareResultCard(props: Props) {
     context.strokeStyle = "#1b5560";
     context.lineWidth = 2;
     context.strokeRect(42, 42, 1116, 546);
-    context.fillStyle = "#63d0d6";
+    context.fillStyle = "#6dbebe";
     context.font = "bold 27px Arial";
     context.fillText("KFU CYBERSECURITY CLUB  /  MISSION CLEAR", 78, 108);
     context.fillStyle = "#ffffff";
@@ -89,24 +89,24 @@ export default function ShareResultCard(props: Props) {
     context.fillText(`LEVEL ${props.challengeLevel.toString().padStart(2, "0")} COMPLETE`, 78, 212);
     context.font = "34px Arial";
     context.fillText(props.challengeTitle.slice(0, 43), 78, 266);
-    context.fillStyle = "#63d0d6";
+    context.fillStyle = "#6dbebe";
     context.font = "bold 76px Arial";
     context.fillText(props.pointsEarned ? `+${props.pointsEarned} RECORDED PTS` : "UNRANKED LEARNING", 78, 388);
     context.font = "22px Arial";
-    context.fillStyle = "#81a0a8";
+    context.fillStyle = "#8fa3bd";
     context.fillText(props.executionLabel, 78, 425);
     props.solvedIds.forEach((id) => {
       const level = CHALLENGES.findIndex((challenge) => challenge.id === id);
       if (level < 0) return;
-      context.fillStyle = "#2fb3bd";
+      context.fillStyle = "#45a8a8";
       context.fillRect(78 + level * 54, 447, 42, 42);
     });
     CHALLENGES.forEach((challenge, index) => {
       if (props.solvedIds.includes(challenge.id)) return;
-      context.fillStyle = "#36515b";
+      context.fillStyle = "#2b4466";
       context.fillRect(78 + index * 54, 447, 42, 42);
     });
-    context.fillStyle = "#81a0a8";
+    context.fillStyle = "#8fa3bd";
     context.font = "25px Arial";
     context.fillText(`${props.solvedIds.length}/${CHALLENGES.length} device milestones${props.username ? `  ·  ${props.username.slice(0, 24)}` : ""}`, 78, 547);
     context.textAlign = "right";
@@ -131,7 +131,7 @@ export default function ShareResultCard(props: Props) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Share your result">
-      <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-[#11262e] shadow-2xl">
+      <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-[#0f2240] shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between px-5 pt-5 pb-3">
           <h3 className="font-bold text-white text-lg">Share Your Result</h3>
@@ -141,7 +141,7 @@ export default function ShareResultCard(props: Props) {
         </div>
 
         {/* Card preview */}
-        <div className="mx-5 rounded-xl border border-emerald-500/40 bg-gradient-to-br from-slate-900 to-emerald-950 p-5 shadow-[0_0_30px_rgba(47,179,189,0.08)]">
+        <div className="mx-5 rounded-xl border border-emerald-500/40 bg-gradient-to-br from-slate-900 to-emerald-950 p-5 shadow-[0_0_30px_rgba(69,168,168,0.08)]">
           <div className="mb-4 font-mono text-[10px] font-bold tracking-[0.18em] text-emerald-300">KFU CYBERSECURITY CLUB / MISSION CLEAR</div>
           <div className="text-emerald-400 font-bold text-sm mb-1">
             🔓 Level {props.challengeLevel}: {props.challengeTitle}
@@ -154,7 +154,7 @@ export default function ShareResultCard(props: Props) {
           <div className="mb-3 grid max-w-[16rem] grid-cols-8 gap-1" role="img" aria-label={`${props.solvedIds.length} of ${CHALLENGES.length} missions solved`}>
             {CHALLENGES.map((challenge) => (
               <span key={challenge.id} className={cn("aspect-square rounded-sm border", props.solvedIds.includes(challenge.id)
-                ? "border-emerald-300 bg-emerald-400 shadow-[0_0_8px_rgba(47,179,189,0.45)]"
+                ? "border-emerald-300 bg-emerald-400 shadow-[0_0_8px_rgba(69,168,168,0.45)]"
                 : "border-slate-700 bg-slate-950")} />
             ))}
           </div>

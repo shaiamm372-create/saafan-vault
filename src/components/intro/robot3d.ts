@@ -7,8 +7,8 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
-const TEAL = 0x2fb3bd;
-const GOLD = 0xc4a666;
+const TEAL = 0x45a8a8;
+const GOLD = 0xec8021;
 
 export type RobotPose = "gate" | "center" | "corner";
 

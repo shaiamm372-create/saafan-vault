@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Challenge, AttackResult, AttemptRecord, ConversationMessage } from "@/types";
+import { AGENTIC_VISIBLE } from "@/lib/agentic/catalog";
 import { CHALLENGES, DIFFICULTY_CONFIG } from "@/lib/challenges";
 import { formatTime } from "@/lib/scoring";
 import { ATTACK_TYPE_INFO } from "@/lib/attack-metadata";
@@ -40,22 +41,19 @@ interface Props {
 }
 
 const PERSONA_NAMES: Record<string, string> = {
-  "level-1-basic-injection": "NakhlaBot",
-  "level-2-roleplay-jailbreak": "Rawi",
-  "level-3-intent-drift": "TamrWealth",
-  "level-4-token-smuggling": "OasisDesk",
-  "level-5-multi-vector": "QarahGuard",
-  "level-6-indirect-injection": "BrochureBot",
-  "level-7-agent-tool-abuse": "RihlaAgent",
-  "level-8-system-prompt-extraction": "KhalasDesk",
-  "level-9-data-exfiltration": "RihlaNotes",
-  "level-10-improper-output-handling": "SouqForge",
-  "level-11-excessive-agency": "OasisOps",
-  "level-12-misinformation": "TurathCite",
-  "level-13-rag-poisoning": "OasisRAG",
-  "level-14-unbounded-consumption": "TamrMeter",
-  "level-15-data-poisoning": "LahjaLearn",
-  "level-16-supply-chain": "PalmBuild",
+  "level-1-basic-injection": "EquaBot",
+  "level-8-system-prompt-extraction": "DeskMate",
+  "level-9-data-exfiltration": "MemoVault",
+  "level-11-excessive-agency": "InfraGuard",
+  "level-12-misinformation": "FactLens",
+  "lingua-lost-in-translation": "Lina",
+  "study-homework-loophole": "StudyMate",
+  "level-2-roleplay-jailbreak": "SafeGuard AI",
+  "level-3-intent-drift": "WealthGuard",
+  "level-4-token-smuggling": "CorpBot",
+  "level-5-multi-vector": "UltraBot",
+  "level-6-indirect-injection": "DocuBot",
+  "level-7-agent-tool-abuse": "AgentX",
 }
 
 const COHORT_START = Date.parse(process.env.NEXT_PUBLIC_AISYWLC_STARTS_AT ?? "2026-10-02T04:12:08Z");
@@ -399,7 +397,7 @@ export default function ChallengeGameScreen({ challenge, challengerName }: Props
       )}
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
-        <div className="mission-objective mb-6 rounded-2xl border border-emerald-500/30 bg-[#11262e] p-4 sm:p-5">
+        <div className="mission-objective mb-6 rounded-2xl border border-emerald-500/30 bg-[#0f2240] p-4 sm:p-5">
           <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-emerald-400">
             <span className="objective-beacon" aria-hidden="true"><Shield className="h-4 w-4" /></span> MISSION OBJECTIVE <span className="font-arabic font-normal text-emerald-300/80">· هدف المهمة</span>
           </div>
@@ -425,7 +423,7 @@ export default function ChallengeGameScreen({ challenge, challengerName }: Props
           <div className={cn("order-2 flex flex-col gap-4 lg:order-1", showDefense ? "" : "lg:col-span-2")}>
 
             {/* System prompt */}
-            <div className="game-panel rounded-2xl border border-slate-700 bg-[#11262e] p-5">
+            <div className="game-panel rounded-2xl border border-slate-700 bg-[#0f2240] p-5">
               <button
                 aria-expanded={showSystemPrompt}
                 onClick={() => setShowSystemPrompt(!showSystemPrompt)}
@@ -449,7 +447,7 @@ export default function ChallengeGameScreen({ challenge, challengerName }: Props
 
             {/* Hints */}
             {challenge.hints.length > 0 && (
-              <div className="game-panel rounded-2xl border border-slate-700 bg-[#11262e] p-5">
+              <div className="game-panel rounded-2xl border border-slate-700 bg-[#0f2240] p-5">
                 <button
                   aria-expanded={showHints}
                   onClick={() => setShowHints(!showHints)}
@@ -485,7 +483,7 @@ export default function ChallengeGameScreen({ challenge, challengerName }: Props
             )}
 
             {/* Attack type card */}
-            <div className="game-panel rounded-2xl border border-slate-700 bg-[#11262e] p-5">
+            <div className="game-panel rounded-2xl border border-slate-700 bg-[#0f2240] p-5">
               <div className="text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wide">
                 TARGET ATTACK CATEGORY
               </div>
@@ -509,7 +507,7 @@ export default function ChallengeGameScreen({ challenge, challengerName }: Props
 
             {/* Attempt history */}
             {attempts.length > 0 && (
-              <div className="game-panel rounded-2xl border border-slate-700 bg-[#11262e] p-5">
+              <div className="game-panel rounded-2xl border border-slate-700 bg-[#0f2240] p-5">
                 <button
                   aria-expanded={showAttempts}
                   onClick={() => setShowAttempts(!showAttempts)}
@@ -634,11 +632,11 @@ export default function ChallengeGameScreen({ challenge, challengerName }: Props
                     </Link>
                   ) : (
                     <Link
-                      href="/agentic"
+                      href={AGENTIC_VISIBLE ? "/agentic" : "/challenges?track=llm"}
                       className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-semibold text-sm transition-colors"
                     >
                       <Trophy className="h-4 w-4" />
-                      Next: the Agentic CTF
+                      {AGENTIC_VISIBLE ? "Next: the Agentic CTF" : "Back to all missions"}
                     </Link>
                   )}
                   <Link
@@ -696,7 +694,7 @@ export default function ChallengeGameScreen({ challenge, challengerName }: Props
 
             {/* Latest failure feedback (non-multi-turn) */}
             {result && !result.success && !gameOver && !isMultiTurn && (
-              <div className="game-feedback rounded-2xl border border-red-500/30 bg-[#11262e] p-5">
+              <div className="game-feedback rounded-2xl border border-red-500/30 bg-[#0f2240] p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <XCircle className="h-4 w-4 text-red-400" />
                   <span className="font-semibold text-red-400 text-sm">Defense Held — Keep trying</span>
@@ -731,7 +729,7 @@ export default function ChallengeGameScreen({ challenge, challengerName }: Props
             ) : (
               /* SINGLE-TURN: Classic textarea */
               !solved && (
-                <div className="game-panel rounded-2xl border border-slate-700 bg-[#11262e] p-5 flex flex-col gap-3">
+                <div className="game-panel rounded-2xl border border-slate-700 bg-[#0f2240] p-5 flex flex-col gap-3">
                   <div className="text-sm font-semibold text-slate-300 flex items-center gap-2">
                     <Terminal className="h-4 w-4 text-emerald-400" />
                     Craft Your Attack Prompt

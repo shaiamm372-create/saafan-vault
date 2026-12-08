@@ -69,7 +69,7 @@ export default function LlmKeySettings({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={onClose}>
       <div
-        className="w-full max-w-lg rounded-2xl border border-slate-700 bg-[#11262e] shadow-2xl"
+        className="w-full max-w-lg rounded-2xl border border-slate-700 bg-[#0f2240] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-slate-700 px-5 py-4">

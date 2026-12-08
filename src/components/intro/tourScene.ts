@@ -11,8 +11,8 @@ import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
-const TEAL = 0x2fb3bd;
-const GOLD = 0xc4a666;
+const TEAL = 0x45a8a8;
+const GOLD = 0xec8021;
 const NIGHT = 0x08151b;
 
 /** Where the camera stands for each part of the tour. */
@@ -57,7 +57,7 @@ function textSprite(text: string, color: string, track: <T extends { dispose: ()
   ctx.roundRect(8, 8, 496, 144, 40);
   ctx.fill();
   ctx.stroke();
-  ctx.fillStyle = "#eef6f7";
+  ctx.fillStyle = "#eef3f9";
   ctx.font = "600 64px 'Plex Arabic', 'IBM Plex Sans Arabic', sans-serif";
   ctx.textAlign = "center";
   ctx.direction = /[\u0600-\u06FF]/.test(text) ? "rtl" : "ltr";
@@ -267,7 +267,7 @@ export function startTour(canvas: HTMLCanvasElement, emblemUrl: string, reduceMo
   hall.position.y = 1.7;
   const hallEdges = new THREE.LineSegments(track(new THREE.EdgesGeometry(hall.geometry)), track(new THREE.LineBasicMaterial({ color: TEAL })));
   hallEdges.position.copy(hall.position);
-  const sign = textSprite("مصنع التمور", "#c4a666", track);
+  const sign = textSprite("مصنع التمور", "#ec8021", track);
   sign.position.set(0, 4.4, 0);
   const belt = mesh(new THREE.BoxGeometry(12, 0.25, 1.1), darkMetal);
   belt.position.set(0, 0.7, 3.6);
@@ -309,7 +309,7 @@ export function startTour(canvas: HTMLCanvasElement, emblemUrl: string, reduceMo
     qarah.add(piece);
   }
   const greetings = ["مرحبا", "Hello", "Bonjour", "你好", "Hola", "नमस्ते"].map((word, i) => {
-    const sprite = textSprite(word, i % 2 ? "#2fb3bd" : "#c4a666", track);
+    const sprite = textSprite(word, i % 2 ? "#45a8a8" : "#ec8021", track);
     sprite.scale.set(2.2, 0.7, 1);
     qarah.add(sprite);
     return sprite;

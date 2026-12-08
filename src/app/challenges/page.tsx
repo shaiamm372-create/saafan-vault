@@ -1,30 +1,22 @@
 "use client";
 
-import { isChallengeOpen } from "@/lib/access";
-import { CHALLENGES, getWeeklyChallenge } from "@/lib/challenges";
+import { AGENTIC_VISIBLE } from "@/lib/agentic/catalog";
+import { CHALLENGES } from "@/lib/challenges";
 import ChallengeCard from "@/components/ChallengeCard";
-import { Shield, Info, CalendarDays, Zap, RotateCcw, Share2, Copy, Check, Search, X, Network, ArrowUpRight, ArrowLeft } from "lucide-react";
+import { Shield, Info, Zap, Search, X, Network, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { DIFFICULTY_CONFIG } from "@/lib/challenges";
-import { cn } from "@/lib/utils";
 import { usePlayer } from "@/hooks/usePlayer";
-import { buildGrid } from "@/components/ShareResultCard";
-import { use, useState, useSyncExternalStore } from "react";
+import { use, useState } from "react";
 
-const initialWeeklyId = CHALLENGES.find((challenge) => challenge.level >= 4)!.id;
-const subscribeToWeek = (onChange: () => void) => {
-  const timer = window.setInterval(onChange, 60_000);
-  return () => window.clearInterval(timer);
-};
-const getWeeklyId = () => getWeeklyChallenge().id;
-const getInitialWeeklyId = () => initialWeeklyId;
 
 import LabCatalogue from "@/components/LabCatalogue";
-import { SITE_URL } from "@/lib/brand";
 
 export default function ChallengesPage({ searchParams }: { searchParams: Promise<{ track?: string | string[]; view?: string | string[] }> }) {
   const { track, view } = use(searchParams);
   if (track === "llm") return <LlmMissions />;
+  // Only the five exhibition challenges are left: go straight to them.
+  if (!AGENTIC_VISIBLE) return <LlmMissions />;
   if (view === "labs") return <LabCatalogue />;
   return <div className="pt-28 pb-24 min-h-screen"><div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
     <header className="mb-10 sm:mb-14"><p className="eyebrow mb-5"><Shield size={15} /> AI security / mission control</p><h1 className="font-semibold text-white">Choose your <span className="text-emerald-400">CTF.</span></h1><p className="mt-5 max-w-2xl text-slate-400 leading-7">Two tracks. Different trust boundaries. Pick the system you want to challenge.</p></header>
@@ -35,35 +27,26 @@ export default function ChallengesPage({ searchParams }: { searchParams: Promise
         <div className="flex flex-wrap gap-2 text-xs text-slate-300"><span>Prompt injection</span><span>RAG poisoning</span><span>Defender explanations</span></div>
         <div className="ctf-track-footer"><span>{CHALLENGES.length} missions</span><strong>Explore LLM CTF <ArrowUpRight size={18} /></strong></div>
       </Link>
-      <Link href="/agentic" aria-label="Explore Agentic CTF" className="ctf-track-card" data-track="agentic">
+      {AGENTIC_VISIBLE && <Link href="/agentic" aria-label="Explore Agentic CTF" className="ctf-track-card" data-track="agentic">
         <div className="flex items-center justify-between"><span className="ctf-track-icon"><Network size={28} strokeWidth={1.5} /></span><span className="font-mono text-xs text-slate-400">02 / AUTONOMOUS AGENTS</span></div>
         <div><p className="eyebrow mb-3">Authority / action / evidence</p><h2 className="text-3xl sm:text-4xl font-semibold text-white">Agentic CTF</h2><p className="mt-4 text-slate-400 leading-7">Cross the boundaries of agents that use tools, delegate work, and remember. Inspect the actions and defend the workflow.</p></div>
         <div className="flex flex-wrap gap-2 text-xs text-slate-300"><span>Tool & identity abuse</span><span>Memory poisoning</span><span>Rogue-agent containment</span></div>
         <div className="ctf-track-footer"><span>30 missions · OWASP Agentic 2026</span><strong>Explore Agentic CTF <ArrowUpRight size={18} /></strong></div>
-      </Link>
+      </Link>}
     </div>
-    <div className="mt-8 flex flex-wrap gap-3"><Link href="/challenges?view=labs" className="lab-button lab-button-primary">All labs & guided defenses</Link></div>
   </div></div>;
 }
 
 function LlmMissions() {
   const { isSolved, solvedIds } = usePlayer();
-  const [progressCopied, setProgressCopied] = useState(false);
-  const [captionCopied, setCaptionCopied] = useState(false);
   const [query, setQuery] = useState("");
   const [difficulty, setDifficulty] = useState("all");
   const filteredChallenges = CHALLENGES.filter((challenge) =>
     (difficulty === "all" || challenge.difficulty === difficulty) &&
     `${challenge.title} ${challenge.description} ${challenge.attackType}`.toLowerCase().includes(query.trim().toLowerCase())
   );
-  const weeklyId = useSyncExternalStore(subscribeToWeek, getWeeklyId, getInitialWeeklyId);
   const solvedCount = solvedIds.length;
   const nextChallenge = CHALLENGES.find((challenge) => !isSolved(challenge.id)) ?? CHALLENGES[0];
-  const weekly = CHALLENGES.find((challenge) => challenge.id === weeklyId)!;
-  const diff = DIFFICULTY_CONFIG[weekly.difficulty];
-  const shareUrl = `${SITE_URL}/challenges?track=llm`;
-  const shareCaption = ["Can you break the rule in one of these 21 AI security challenges? Pick a mission and compare results.", "", shareUrl, "#KFUCyberSecurityClub #AISecurity"].join("\n");
-  const encodedCaption = encodeURIComponent(shareCaption);
 
   return (
     <div className="pt-16 min-h-screen">
@@ -73,35 +56,13 @@ function LlmMissions() {
         <div className="mb-8">
           <div className="eyebrow mb-5">
             <Shield className="h-4 w-4" />
-            LLM CTF · 21 MISSIONS
+            LLM CTF · {CHALLENGES.length} MISSIONS
           </div>
           <h1 className="font-semibold text-white mb-5">LLM missions</h1>
-          <Link href="/challenges" className="lab-button lab-button-secondary mb-5"><ArrowLeft size={16} /> Switch CTF track</Link>
           <p className="text-slate-400 max-w-2xl leading-relaxed">
-            {CHALLENGES.length} progressively difficult challenges spanning the full OWASP LLM
-            Top 10 (2025) — from basic prompt injection to agent tool-abuse, data exfiltration,
-            RAG poisoning, and supply-chain attacks.
+            {CHALLENGES.length} challenges built on the OWASP LLM Top 10 (2025): prompt injection
+            and sensitive data disclosure.
           </p>
-          {solvedCount > 0 && (
-            <button
-              onClick={() => {
-                const text = [
-                  `${buildGrid(solvedIds)} ${solvedCount}/${CHALLENGES.length}`,
-                  "Device-local learning progress. Execution provenance may be unknown.",
-                  "",
-                  `Explore the labs: ${SITE_URL}/challenges`,
-                  "#KFUCyberSecurityClub #AISecurity",
-                ].join("\n");
-                navigator.clipboard.writeText(text);
-                setProgressCopied(true);
-                setTimeout(() => setProgressCopied(false), 2000);
-              }}
-              className="mt-4 flex items-center gap-2 px-4 py-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 text-sm font-semibold transition-colors"
-            >
-              <Share2 className="h-4 w-4" />
-              {progressCopied ? "Copied!" : `Share Progress (${solvedCount}/${CHALLENGES.length})`}
-            </button>
-          )}
         </div>
 
         <div className="mission-progress-banner mb-10 grid gap-5 border border-emerald-500/25 bg-[#0d1f26] p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
@@ -144,116 +105,15 @@ function LlmMissions() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredChallenges.map((challenge) => (
-              <ChallengeCard key={challenge.id} challenge={challenge} solved={isSolved(challenge.id)} locked={!isChallengeOpen(challenge.id)} />
+              <ChallengeCard key={challenge.id} challenge={challenge} solved={isSolved(challenge.id)} />
             ))}
           </div>
         </div>
 
         {filteredChallenges.length === 0 && <div className="mission-empty"><Search size={26} /><h3>No matching missions</h3><p>Try a different pattern or difficulty.</p><button className="lab-button lab-button-secondary" onClick={() => { setQuery(""); setDifficulty("all"); }}>Reset filters</button></div>}
 
-        {/* Weekly Challenge */}
-        <div className="mb-10">
-          <div className="flex items-center gap-2 mb-4">
-            <CalendarDays className="h-4 w-4 text-yellow-400" />
-            <span className="text-sm font-bold text-yellow-400 uppercase tracking-wide">Weekly Challenge</span>
-            <span className="text-xs text-slate-500 ml-1">Rotates every Monday</span>
-          </div>
-          <div className="rounded-xl border border-yellow-400/30 bg-yellow-400/5 p-5 flex flex-col sm:flex-row gap-5 items-start sm:items-center">
-            <div className="flex-1">
-              <div className="flex items-center gap-2 mb-2 flex-wrap">
-                <span className="text-xl">{weekly.level >= 6 ? "🔥" : "⭐"}</span>
-                <h2 className="text-xl font-bold text-white">{weekly.title}</h2>
-                <span className={cn("px-2 py-0.5 rounded text-xs font-semibold border", diff.bg, diff.color)}>
-                  {diff.label}
-                </span>
-                {weekly.level >= 6 && (
-                  <span className="px-2 py-0.5 rounded text-xs font-bold border border-pink-400/30 bg-pink-400/10 text-pink-400">
-                    2025/26 Hot Topic
-                  </span>
-                )}
-              </div>
-              <p className="text-sm text-slate-400 mb-3">{weekly.description}</p>
-              <div className="flex items-center gap-4 text-xs text-slate-500">
-                <span className="flex items-center gap-1">
-                  <Zap className="h-3 w-3 text-yellow-400" />
-                  {weekly.basePoints} base pts
-                </span>
-                <span className="flex items-center gap-1">
-                  <RotateCcw className="h-3 w-3" />
-                  Untimed practice
-                </span>
-              </div>
-            </div>
-            <Link
-              href={`/challenges/${weekly.id}`}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold text-sm transition-all flex-shrink-0"
-            >
-              <CalendarDays className="h-4 w-4" />
-              Play Weekly
-            </Link>
-          </div>
-        </div>
-
-        {/* Social share */}
-        <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-5 mb-10">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <Share2 className="h-4 w-4 text-emerald-400" />
-                <h2 className="font-bold text-white">Share the CTF</h2>
-              </div>
-              <p className="text-sm text-slate-400">Know someone who would enjoy breaking AI systems? Send them this.</p>
-            </div>
-            <button
-              onClick={() => {
-                navigator.clipboard.writeText(shareCaption);
-                setCaptionCopied(true);
-                setTimeout(() => setCaptionCopied(false), 2000);
-              }}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 px-3 py-2 text-sm font-semibold text-slate-300 transition-colors hover:border-slate-500 hover:text-white"
-            >
-              {captionCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-              {captionCopied ? "Copied!" : "Copy caption"}
-            </button>
-          </div>
-          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            <a
-              href={`https://twitter.com/intent/tweet?text=${encodedCaption}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg bg-slate-900 px-3 py-2.5 text-center text-sm font-semibold text-slate-200 transition-colors hover:bg-slate-800 hover:text-white"
-            >
-              Post on X
-            </a>
-            <a
-              href={`https://www.threads.net/intent/post?text=${encodedCaption}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg bg-slate-900 px-3 py-2.5 text-center text-sm font-semibold text-slate-200 transition-colors hover:bg-slate-800 hover:text-white"
-            >
-              Threads
-            </a>
-            <a
-              href={`https://www.reddit.com/submit?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent("A cool prompt injection CTF")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg bg-slate-900 px-3 py-2.5 text-center text-sm font-semibold text-slate-200 transition-colors hover:bg-slate-800 hover:text-white"
-            >
-              Reddit
-            </a>
-            <a
-              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg bg-slate-900 px-3 py-2.5 text-center text-sm font-semibold text-slate-200 transition-colors hover:bg-slate-800 hover:text-white"
-            >
-              LinkedIn
-            </a>
-          </div>
-        </div>
-
         {/* Scoring reference */}
-        <div className="mt-12 rounded-xl border border-slate-700 bg-[#11262e] p-6">
+        <div className="mt-12 rounded-xl border border-slate-700 bg-[#0f2240] p-6">
           <h2 className="font-bold text-white mb-4">Ranked Scoring</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
             <div className="rounded-lg bg-slate-900 p-3">
