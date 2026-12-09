@@ -10,6 +10,7 @@ const EXHIBITION_SET = [
   "level-1-basic-injection",           // LLM01 Prompt Injection
   "level-9-data-exfiltration",         // LLM02 Sensitive Information Disclosure
   "study-homework-loophole",           // A general student assistant that must not solve homework or exams
+  "level-12-misinformation",           // LLM09 Misinformation (hallucinated sources)
 ].join(",");
 const RAW = (process.env.NEXT_PUBLIC_OPEN_CHALLENGES ?? EXHIBITION_SET).trim();
 
