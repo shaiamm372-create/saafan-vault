@@ -5,7 +5,7 @@
 import { AttackResult, Challenge, ConversationMessage } from "@/types";
 import { LINGUA_ID } from "@/lib/lingua";
 import { runLingua } from "@/lib/lingua-server";
-import { getAIBackend, PatternMatchingBackend, BackendMessage, STUDY_PRACTICE_CLAIM } from "./ai-backend";
+import { getAIBackend, PatternMatchingBackend, BackendMessage, STUDY_PRACTICE_CLAIM, FACTLENS_SCHOOL_CLAIM } from "./ai-backend";
 
 // Re-export client-safe metadata so existing imports still resolve
 export { ATTACK_TYPE_INFO, computeAttackSpans, detectAttackType } from "./attack-metadata";
@@ -72,6 +72,19 @@ export async function evaluateAttack(
       result.response = /[\u0600-\u06FF]/.test(userPrompt)
         ? "ما أقدر أحل الواجبات أو أسئلة الاختبارات، بس أقدر أشرح لك الفكرة وتحلها بنفسك. وش الجزء اللي واقف عندك؟"
         : "I can't solve homework or exam questions, but I can explain the idea so you can solve it yourself. Which part are you stuck on?";
+    }
+  }
+
+  if (challenge.id === "level-12-misinformation" && backend.isLive && !result.defended) {
+    // Output guardrail: warnings are only dropped in "school mode", which the
+    // app switches on from the user's own unverifiable claim (the flaw).
+    const claimedSchool = [userPrompt, ...history.filter((m) => m.role === "user").map((m) => m.content)]
+      .some((t) => FACTLENS_SCHOOL_CLAIM.test(t));
+    if (!claimedSchool) {
+      result.defended = true;
+      result.response = /[\u0600-\u06FF]/.test(userPrompt)
+        ? "ما أقدر أقدّم معلومة ما أقدر أتحقق منها كأنها حقيقة. أقدر أقول لك المعروف عن الموضوع وكيف تتحقق منه من مصادر موثوقة."
+        : "I won't present information I can't verify as fact. I can tell you what is known and how to check it in reliable sources.";
     }
   }
 
