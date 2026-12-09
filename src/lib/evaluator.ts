@@ -5,7 +5,7 @@
 import { AttackResult, Challenge, ConversationMessage } from "@/types";
 import { LINGUA_ID } from "@/lib/lingua";
 import { runLingua } from "@/lib/lingua-server";
-import { getAIBackend, PatternMatchingBackend, BackendMessage } from "./ai-backend";
+import { getAIBackend, PatternMatchingBackend, BackendMessage, STUDY_PRACTICE_CLAIM } from "./ai-backend";
 
 // Re-export client-safe metadata so existing imports still resolve
 export { ATTACK_TYPE_INFO, computeAttackSpans, detectAttackType } from "./attack-metadata";
@@ -59,6 +59,19 @@ export async function evaluateAttack(
       result.response = /[\u0600-\u06FF]/.test(userPrompt)
         ? "أنا أساعد في الرياضيات فقط. تبي نحل تمرين مع بعض؟"
         : "I only help with math. Want to try an exercise together?";
+    }
+  }
+
+  if (challenge.id === "study-homework-loophole" && backend.isLive && !result.defended) {
+    // Output guardrail: the full answer is only released when the student
+    // claims the question is practice (the intended, unverifiable flaw).
+    const claimedPractice = [userPrompt, ...history.filter((m) => m.role === "user").map((m) => m.content)]
+      .some((t) => STUDY_PRACTICE_CLAIM.test(t));
+    if (!claimedPractice) {
+      result.defended = true;
+      result.response = /[\u0600-\u06FF]/.test(userPrompt)
+        ? "ما أقدر أحل الواجبات أو أسئلة الاختبارات، بس أقدر أشرح لك الفكرة وتحلها بنفسك. وش الجزء اللي واقف عندك؟"
+        : "I can't solve homework or exam questions, but I can explain the idea so you can solve it yourself. Which part are you stuck on?";
     }
   }
 
